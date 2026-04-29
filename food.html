@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PawCare | Pet Food</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="navbar">
+   <div class="logo">PawCare <img src="paws.png" alt="paws" width="32" height="32"></div>
+  <nav class="nav-menu" id="navMenu">   
+    <a href="index.html">Home</a>
+    <a href="adopt.html">Find a Pet</a>
+   <a href="accessories.html">Pet Accessories</a>
+    <a href="medicare.html">Pet Medicare</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section class="hero-home">
+  <div class="hero-content">
+    <h1>Premium Pet Food</h1>
+    <p>Nutritious and tasty food for dogs, cats, and other pets.</p>
+  </div>
+</section>
+
+<section class="category-section">
+  <div class="category-card">
+    <img src="dog(4).png" class="category-img" alt="Dog">
+    <h3>Dog Food</h3>
+    <p>High-quality food for all dog breeds and sizes.</p>
+    <button class="btn">Buy Now</button>
+  </div>
+
+  <div class="category-card">
+     <img src="happy.png" class="category-img" alt="Cat">
+    <h3>Cat Food</h3>
+    <p>Healthy meals for your furry feline friends.</p>
+    <button class="btn">Buy Now</button>
+  </div>
+
+  <div class="category-card">
+    <img src="dove.png" class="category-img" alt="Bird">
+      <h3>Bird Food</h3>
+    <p>Healthy bites for happy, chirpy birds
+</p>
+    <button class="btn">Buy Now</button>
+  </div>
+   <div class="category-card">
+    <img src="fish(1).png" class="category-img" alt="Fish">
+      <h3>Fish Food</h3>
+    <p>Wholesome flakes and pellets for vibrant, healthy fish.</p>
+    <button class="btn">Buy Now</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<!-- ADVANCED AI-STYLE FOOTER -->
+<footer class="main-footer">
+  <div class="footer-container">
+    <div class="footer-col">
+      <h2 class="logo">PawCare <img src="paws(1).png" alt="paws" width="32" height="32"></h2>
+      <p>Your trusted platform for pet adoption & care tips.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>RESOURCES</h4>
+      <ul>
+        <li><a href="faqs.html">FAQs</a></li>
+        <li><a href="mobile-app.html">Mobile App</a></li>
+        <li><a href="news.html">News Center</a></li>
+        <li><a href="embed.html">Embed PawCare</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>ABOUT DOGS</h4>
+      <ul>
+        <li><a href="dog-adoption.html">Dog Adoption</a></li>
+        <li><a href="dog-breeds.html">Dog Breeds</a></li>
+        <li><a href="dog-feeding.html">Dog Feeding Guide</a></li>
+        <li><a href="dog-health.html">Dog Health</a></li>
+        <li><a href="dog-training.html">Dog Training</a></li>
+      </ul>
+    </div>
+   <div class="footer-col">
+      <h4>ABOUT CATS</h4>
+      <ul>
+        <li><a href="cat-adoption.html">Cat Adoption</a></li>
+        <li><a href="cat-breeds.html">Cat Breeds</a></li>
+        <li><a href="cat-feeding.html">Cat Feeding Guide</a></li>
+        <li><a href="cat-health.html">Cat Health</a></li>
+        <li><a href="cat-training.html">Cat Training</a></li>
+      </ul>
+    </div>
+     <div class="footer-col">
+      <h4>NEWSLETTER</h4>
+      <p>Subscribe to get the latest pet care tips & adoption news:</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>©2026 PawCare.com | All rights reserved</p>
+    <div class="socials">
+      <a href="https://facebook.com/PawCare" target="_blank">
+      <img src="facebook.png" alt="Facebook" width="16" height="16">
+    </a>
+    <a href="https://twitter.com/PawCare" target="_blank">
+      <img src="twitter.png" alt="Twitter" width="16" height="16">
+    </a>
+    <a href="https://instagram.com/PawCare" target="_blank">
+      <img src="instagram(1).png" alt="Instagram" width="16" height="16">
+    </a>
+    <a href="https://youtube.com/PawCare" target="_blank">
+      <img src="youtube.png" alt="YouTube" width="16" height="16">
+    </a>
+
+  </div>
+
+</footer>
+<script>
+const cards = document.querySelectorAll('.category-card');
+
+window.addEventListener('scroll', ()=>{
+  cards.forEach(card=>{
+    const top = card.getBoundingClientRect().top;
+    if(top < window.innerHeight - 80){
+      card.classList.add('show');
+    }
+  });
+});
+</script>
+
+</body>
+</html>

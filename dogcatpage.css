@@ -1,0 +1,407 @@
+
+/* PAGE WRAP */
+.pet-wrap{
+max-width:1200px;
+margin:120px auto 60px;
+padding:0 20px;
+}
+
+/* MAIN GRID */
+.pet-box{
+display:grid;
+grid-template-columns:1.1fr .9fr;
+gap:50px;
+align-items:start;
+}
+
+/* IMAGE CARD (BIGGER + PREMIUM LOOK) */
+.image-card{
+width:100%;
+max-width:560px;     /* age 420 chilo, ekhon boro */
+background:white;
+padding:22px;
+border-radius:26px;
+box-shadow:0 18px 45px rgba(0,0,0,.12);
+transition:.35s;
+}
+
+.image-card:hover{
+transform:translateY(-6px);
+box-shadow:0 28px 65px rgba(0,0,0,.15);
+}
+
+.image-card img.main{
+width:100%;
+height:380px;        /* main image boro */
+object-fit:cover;
+border-radius:20px;
+}
+
+
+.gallery{
+display:flex;
+gap:12px;
+margin-top:14px;
+}
+
+.gallery img{
+width:95px;
+height:95px;
+border-radius:14px;
+object-fit:cover;
+cursor:pointer;
+opacity:.75;
+transition:.35s;
+}
+
+.gallery img:hover{
+opacity:1;
+transform:scale(1.08);
+box-shadow:0 6px 15px rgba(0,0,0,.15);
+}
+
+/* INFO PANEL */
+.info-card{
+background:rgba(255,255,255,.75);
+backdrop-filter: blur(10px);
+padding:35px;
+border-radius:26px;
+box-shadow:0 18px 40px rgba(0,0,0,.08);
+}
+
+.info-card h1{
+color:#630303CF;
+margin-bottom:6px;
+font-size:34px;
+}
+
+.location{
+color:#888;
+margin-bottom:20px;
+}
+
+/* TAG GRID */
+.meta{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+margin-bottom:25px;
+}
+
+.tag{
+background:#f6eeee;
+padding:10px 14px;
+border-radius:14px;
+font-size:14px;
+}
+
+/* TEXT SECTIONS */
+.block{
+margin-top:20px;
+}
+
+.block h3{
+color:#630303CF;
+margin-bottom:6px;
+}
+
+.block p{
+color:#555;
+line-height:1.6;
+}
+
+/* BUTTON */
+.adopt{
+display:block;
+margin-top:30px;
+background:linear-gradient(45deg,#630303CF,#9A000069);
+color:white;
+text-align:center;
+padding:16px;
+border-radius:40px;
+text-decoration:none;
+font-weight:600;
+transition:.3s;
+}
+
+.adopt:hover{
+transform:translateY(-4px);
+box-shadow:0 10px 25px rgba(99,3,3,.3);
+}
+
+/* MOBILE */
+@media(max-width:900px){
+.pet-box{grid-template-columns:1fr;}
+}
+
+.more-dogs{
+padding:60px 40px;
+background:#f6f4f4;
+}
+
+.section-title{
+text-align:center;
+color:#630303CF;
+font-size:32px;
+margin-bottom:40px;
+}
+
+/* ROW */
+.dog-row{
+display:flex;
+gap:25px;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+/* DOG CARD */
+.pet-card{
+width:210px;
+background:white;
+border-radius:18px;
+overflow:hidden;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+transition:.35s;
+}
+
+.pet-card:hover{
+transform:translateY(-6px);
+box-shadow:0 15px 35px rgba(0,0,0,.15);
+}
+
+/* IMAGE WRAP */
+.img-wrap{
+position:relative;
+}
+
+.img-wrap img{
+width:100%;
+height:190px;
+object-fit:cover;
+}
+
+/* HEART */
+.heart{
+position:absolute;
+top:10px;
+right:10px;
+background:white;
+width:34px;
+height:34px;
+display:flex;
+align-items:center;
+justify-content:center;
+border-radius:50%;
+font-size:18px;
+cursor:pointer;
+box-shadow:0 4px 10px rgba(0,0,0,.15);
+transition:.3s;
+}
+
+.heart.active{
+color:rgb(119, 36, 36);
+}
+
+/* CURVE BOTTOM */
+.pet-name{
+background:white;
+padding:16px;
+text-align:center;
+font-weight:600;
+border-top-left-radius:40px;
+border-top-right-radius:40px;
+margin-top:-25px;
+position:relative;
+z-index:2;
+}
+
+/* PURPLE CARD */
+.more-card{
+width:230px;
+background:linear-gradient(180deg,#630303CF,#9A000069);
+color:white;
+border-radius:18px;
+padding:30px 20px;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+}
+
+.more-card .paw{
+font-size:42px;
+margin-bottom:15px;
+}
+
+.more-card button{
+margin-top:18px;
+padding:12px 20px;
+border:none;
+border-radius:25px;
+background:white;
+color:#9c4e4e;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+.more-card button:hover{
+transform:scale(1.05);
+}
+.image-card{
+  width: 420px;
+  margin: 40px auto;
+  background: #fff;
+  padding: 20px;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+  text-align:center;
+}
+
+.main-box{
+  position: relative;
+}
+
+.main{
+  width:100%;
+  height:280px;
+  object-fit:cover;
+  border-radius:14px;
+}
+
+.nav{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  background:#ffffffcc;
+  border:none;
+  font-size:22px;
+  padding:10px 14px;
+  cursor:pointer;
+  border-radius:50%;
+  box-shadow:0 4px 10px rgba(0,0,0,0.15);
+}
+
+.prev{ left:10px; }
+.next{ right:10px; }
+
+.gallery{
+  margin-top:15px;
+  display:flex;
+  gap:10px;
+  justify-content:center;
+}
+
+.gallery img{
+  width:70px;
+  height:60px;
+  object-fit:cover;
+  border-radius:10px;
+  cursor:pointer;
+  opacity:0.7;
+  transition:0.3s;
+}
+
+.gallery img:hover{
+  opacity:1;
+  transform:scale(1.07);
+}
+/* ===== MODAL BACKGROUND ===== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(8px);
+  animation: fadeIn 0.3s ease;
+}
+
+/* ===== MODAL BOX ===== */
+.modal-content {
+  background: linear-gradient(135deg, #fff, #FDF6EC);
+  margin: 8% auto;
+  padding: 35px;
+  width: 90%;
+  max-width: 520px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  animation: slideUp 0.4s ease;
+  position: relative;
+}
+
+.modal-content h2 {
+  color: #4A2C2A;
+  margin-bottom: 25px;
+  font-size: 26px;
+  letter-spacing: 1px;
+}
+
+/* CLOSE BUTTON */
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 26px;
+  cursor: pointer;
+  color: #6B3F2A;
+  transition: 0.3s;
+}
+
+.close-btn:hover {
+  color: #E8A838;
+  transform: rotate(90deg);
+}
+
+/* PET OPTIONS GRID */
+.pet-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+/* PET CARD */
+.pet-option {
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(10px);
+  border-radius: 18px;
+  padding: 25px;
+  cursor: pointer;
+  font-size: 40px;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255,255,255,0.4);
+}
+
+.pet-option p {
+  font-size: 15px;
+  margin-top: 10px;
+  color: #4A2C2A;
+  font-weight: 500;
+}
+
+/* HOVER EFFECT */
+.pet-option:hover {
+  transform: translateY(-8px) scale(1.05);
+  background: linear-gradient(135deg, #f0e5e5cf, #b55656cf);
+  color: white;
+  box-shadow: 0 10px 30px rgba(232,168,56,0.4);
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

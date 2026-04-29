@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PawCare | Pet Medicare</title>
+  <link rel="stylesheet" href="medicare.css">
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo">PawCare <img src="paws.png" width="32"></div>
+  <nav class="nav-menu">   
+    <a href="index.html">Home</a>
+    <div class="dropdown">
+  <a href="#" class="dropbtn">Find a Pet ▾</a>
+  
+  <div class="dropdown-content">
+    <a href="dog-page.html">Dog</a>
+    <a href="cat-page.html">Cat</a>
+    <a href="bird-page.html">Bird</a>
+    <a href="fish-page.html">Fish</a>
+  </div>
+</div>
+    <a href="accessories.html">Pet Accessories</a>
+    <a href="medicare.html">Pet Medicare</a>
+    <a href="about.html">About</a>
+    <a href="contact (1).html">Contact</a>
+  </nav>
+</header>
+
+<section class="hero-home">
+  <div class="hero-content">
+    <h1>Pet Healthcare</h1>
+    <p>Vaccinations, checkups, and emergency care for your pets.</p>
+  </div>
+</section>
+<section class="category-section">
+  <div class="category-card">
+    <img src="stethoscope.png" class="category-img" alt="Checkups">
+    <h3>Checkups</h3>
+    <p>Regular health checks for a long, happy life.</p>
+    <button class="btn" onclick="showCheckup()">Book Now</button>
+  </div>
+
+  <div class="category-card">
+    <img src="vaccine.png" class="category-img" alt="Vaccinations">
+    <h3>Vaccinations</h3>
+    <p>Keep your pets safe with essential vaccines.</p>
+    <button class="btn" onclick="showVaccination()">Book Now</button>
+  </div>
+
+  <div class="category-card">
+    <img src="ambulance.png" class="category-img" alt="Emergency Care">
+    <h3>Emergency Care</h3>
+    <p>24/7 care for urgent pet health issues.</p>
+    <button class="btn" onclick="showEmergency()">Contact Now</button>
+  </div>
+</section>
+
+<!-- CHECKUP PAGE -->
+<section id="checkupPage" style="display:none; padding:40px; text-align:center;">
+  <h1>Doctor Services 💉</h1>
+  <p>Choose a doctor and book your pet checkup</p>
+
+  <div class="doctor-slider">
+    <div class="doctor-track">
+      <div class="card">
+        <h3>Dr Ahmed</h3>
+        <p>Vaccination Specialist</p>
+        <p>Experience: 5 Years</p>
+        <button class="btn" onclick="alert('Booked Dr Ahmed!')">Book Now</button>
+      </div>
+      <div class="card">
+        <h3>Dr Sara</h3>
+        <p>Pet Vaccine Expert</p>
+        <p>Experience: 3 Years</p>
+        <button class="btn" onclick="alert('Booked Dr Sara!')">Book Now</button>
+      </div>
+      <div class="card">
+        <h3>Dr Tuli</h3>
+        <p>Pet Vaccine Expert</p>
+        <p>Experience: 3 Years</p>
+        <button class="btn" onclick="alert('Booked Dr Tuli!')">Book Now</button>
+      </div>
+      <div class="card">
+        <h3>Dr Lily Debnath</h3>
+        <p>Pet Vaccine Expert</p>
+        <p>Experience: 5 Years</p>
+        <button class="btn" onclick="alert('Booked Dr Lily Debnath!')">Book Now</button>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn" onclick="goBackCheckup()">⬅ Back</button>
+</section>
+
+<!-- VACCINATION PAGE -->
+<section id="vaccinationPage" style="display:none; padding:40px; text-align:center;">
+  <h1>Vaccination</h1>
+  <p>Routine vaccinations for cats, dogs, and rabbits.</p>
+
+  <div class="services">
+    <div class="service-box">
+      <div class="img-box"><img src="dog4.jpg" alt="dog"></div>
+      <div class="text-box">
+        <h2>Dog Vaccinations</h2>
+        <p>Protect dogs from diseases such as myxomatosis, RHD1, RHD2.</p>
+      </div>
+    </div>
+    <div class="service-box">
+      <div class="img-box"><img src="cat2.jpeg" alt="cat"></div>
+      <div class="text-box">
+        <h2>Cat Vaccinations</h2>
+        <p>Keep cats safe and healthy with recommended vaccines.</p>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn" onclick="goBackVaccination()">⬅ Back</button>
+</section>
+
+<!-- EMERGENCY PAGE -->
+<section id="emergencyPage" style="display:none; padding:40px; text-align:center;">
+  <h1>Emergency Care 🚑</h1>
+  <p>24/7 life-saving services for your pets</p>
+
+  <div class="cards">
+    <div class="card"><h3>24/7 Support</h3><p>Day & night service</p></div>
+    <div class="card"><h3>Accident Treatment</h3><p>Injury & bleeding care</p></div>
+    <div class="card"><h3>Poisoning Care</h3><p>Toxic emergency treatment</p></div>
+    <div class="card"><h3>Breathing Issues</h3><p>Critical condition support</p></div>
+    <div class="card"><h3>Emergency Surgery</h3><p>Immediate operation</p></div>
+    <div class="card"><h3>Pet Ambulance</h3><p>Transport to clinic</p></div>
+  </div>
+
+  <button class="btn" onclick="goBackEmergency()">⬅ Back</button>
+</section>
+
+<!-- VACCINATION MODAL -->
+<div id="vaccinationModal" class="popup" style="display:none;">
+  <div class="popup-content">
+    <span class="close-btn" onclick="closeModal()">×</span>
+    <h2>Vaccination Booking</h2>
+    <form onsubmit="submitVaccination(event)">
+      <input type="text" placeholder="Your Name" required><br><br>
+      <input type="text" placeholder="Pet Type" required><br><br>
+      <input type="date" required><br><br>
+      <button class="btn">Confirm</button>
+    </form>
+  </div>
+</div>
+
+<!-- CHAT WIDGET -->
+<div class="chat-widget" id="chatWidget">
+  <div class="chat-header" onclick="toggleChat()">💬 Chat with PawCare</div>
+  <div class="chat-body" id="chatBody" style="display:none;">
+    <div class="messages" id="chatMessages"></div>
+    <input type="text" id="chatInput" placeholder="Type a message..." onkeydown="if(event.key==='Enter'){sendMessage()}">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<!-- JS -->
+<script>
+const cards = document.querySelectorAll('.category-card');
+
+window.addEventListener('scroll', ()=>{
+  cards.forEach(card=>{
+    const top = card.getBoundingClientRect().top;
+    if(top < window.innerHeight - 80){
+      card.classList.add('show');
+    }
+  });
+});
+
+// CATEGORY NAVIGATION
+function showCheckup(){
+  document.querySelector('.category-section').style.display = 'none';
+  document.getElementById('checkupPage').style.display = 'block';
+}
+function goBackCheckup(){
+  document.getElementById('checkupPage').style.display = 'none';
+  document.querySelector('.category-section').style.display = 'flex';
+}
+
+function showVaccination(){
+  document.querySelector('.category-section').style.display = 'none';
+  document.getElementById('vaccinationPage').style.display = 'block';
+}
+function goBackVaccination(){
+  document.getElementById('vaccinationPage').style.display = 'none';
+  document.querySelector('.category-section').style.display = 'flex';
+}
+
+function showEmergency(){
+  document.querySelector('.category-section').style.display = 'none';
+  document.getElementById('emergencyPage').style.display = 'block';
+}
+function goBackEmergency(){
+  document.getElementById('emergencyPage').style.display = 'none';
+  document.querySelector('.category-section').style.display = 'flex';
+}
+
+// MODAL
+function openVaccinationModal(){
+  document.getElementById("vaccinationModal").style.display = "flex";
+}
+function closeModal(){
+  document.getElementById("vaccinationModal").style.display = "none";
+}
+function submitVaccination(e){
+  e.preventDefault();
+  alert("Vaccination Booked Successfully!");
+  closeModal();
+}
+
+// CHAT WIDGET
+function toggleChat(){
+  const body=document.getElementById("chatBody");
+  if(body.style.display==="flex"){
+    body.style.display="none";
+  } else {
+    body.style.display="flex";
+    body.style.flexDirection="column";
+  }
+}
+function sendMessage(){
+  const input=document.getElementById("chatInput");
+  const messages=document.getElementById("chatMessages");
+  const text=input.value.trim().toLowerCase();
+  if(text==="") return;
+  const p=document.createElement("p");
+  p.textContent="👤 " + text;
+  messages.appendChild(p);
+  input.value="";
+  messages.scrollTop=messages.scrollHeight;
+
+  setTimeout(()=>{
+    const bot=document.createElement("p");
+    if(text.includes("hello") || text.includes("hi")){
+      bot.textContent="🤖 Hello! How can I help you with your pet today?";
+    } else if(text.includes("vaccine")){
+      bot.textContent="🤖 You can book vaccination from our Vaccination section 🐾";
+    } else if(text.includes("price")){
+      bot.textContent="🤖 Prices vary depending on service. Please contact us for details.";
+    } else if(text.includes("doctor")){
+      bot.textContent="🤖 We have experienced pet doctors available. Go to Checkup section to book.";
+    } else{
+      bot.textContent="🤖 Sorry, I didn’t understand. Please ask about vaccination, doctor, or services.";
+    }
+    bot.style.background="#e0e0e0";
+    messages.appendChild(bot);
+    messages.scrollTop=messages.scrollHeight;
+  },800);
+}
+</script>
+
+<!-- FOOTER -->
+<footer class="main-footer">
+  <div class="footer-container">
+    <div class="footer-col">
+      <h2 class="logo">PawCare <img src="paws(1).png" alt="paws" width="32" height="32"></h2>
+      <p>Your trusted platform for pet adoption & care tips.</p>
+    </div>
+    <div class="footer-col">
+      <h4>RESOURCES</h4>
+      <ul>
+        <li><a href="faqs.html">FAQs</a></li>
+        <li><a href="mobile-app.html">Mobile App</a></li>
+        <li><a href="news.html">News Center</a></li>
+        <li><a href="embed.html">Embed PawCare</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>ABOUT DOGS</h4>
+      <ul>
+        <li><a href="dog-adoption.html">Dog Adoption</a></li>
+        <li><a href="dog-breeds.html">Dog Breeds</a></li>
+        <li><a href="dog-feeding.html">Dog Feeding Guide</a></li>
+        <li><a href="dog-health.html">Dog Health</a></li>
+        <li><a href="dog-training.html">Dog Training</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>ABOUT CATS</h4>
+      <ul>
+        <li><a href="cat-adoption.html">Cat Adoption</a></li>
+        <li><a href="cat-breeds.html">Cat Breeds</a></li>
+        <li><a href="cat-feeding.html">Cat Feeding Guide</a></li>
+        <li><a href="cat-health.html">Cat Health</a></li>
+        <li><a href="cat-training.html">Cat Training</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>NEWSLETTER</h4>
+      <p>Subscribe to get the latest pet care tips & adoption news:</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>©2026 PawCare.com | All rights reserved</p>
+    <div class="socials">
+      <a href="https://facebook.com/PawCare" target="_blank"><img src="facebook.png" alt="Facebook" width="16" height="16"></a>
+      <a href="https://twitter.com/PawCare" target="_blank"><img src="twitter.png" alt="Twitter" width="16" height="16"></a>
+      <a href="https://instagram.com/PawCare" target="_blank"><img src="instagram(1).png" alt="Instagram" width="16" height="16"></a>
+      <a href="https://youtube.com/PawCare" target="_blank"><img src="youtube.png" alt="YouTube" width="16" height="16"></a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

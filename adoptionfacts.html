@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📋 Adoption Facts | PawCare</title>
+  <link rel="stylesheet" href="style.css"> <!-- your main CSS -->
+  <style>
+    /* ---------- ADOPTION FACTS PAGE ---------- */
+    .facts-container {
+      max-width: 900px;
+      margin: 100px auto 40px;
+      padding: 30px 40px;
+      background-color: #fff;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .facts-container h1 {
+      text-align: center;
+      color: #630303CF;
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+
+    .facts-container h2, .facts-container h3 {
+      color: #900303af;
+      margin-bottom: 15px;
+    }
+
+    .facts-container p {
+      color: #4A2C2A;
+      font-size: 16px;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .facts-container ul {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 20px;
+    }
+
+    .facts-container li {
+      position: relative;
+      padding-left: 1.5em;
+      margin-bottom: 10px;
+      font-size: 15px;
+      color: #4A2C2A;
+    }
+
+    .facts-container li::before {
+      content: "📌";
+      position: absolute;
+      left: 0;
+      color: #E8A838;
+    }
+
+    .facts-container .sublist {
+      padding-left: 20px;
+    }
+
+    .facts-container .sublist li::before {
+      content: "•";
+      color: #C68642;
+      font-weight: normal;
+    }
+
+    /* Buttons */
+    .facts-container .btn {
+      display: inline-block;
+      background-color: #630303CF;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+      text-decoration: none;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+
+    .facts-container .btn:hover {
+      background-color: #900303af;
+      transform: translateY(-2px);
+    }
+
+    @media(max-width: 768px){
+      .facts-container {
+        margin: 120px 20px 30px;
+        padding: 20px;
+      }
+      .facts-container h1 {
+        font-size: 28px;
+      }
+      .facts-container h2 {
+        font-size: 22px;
+      }
+      .facts-container h3 {
+        font-size: 18px;
+      }
+      .facts-container p, .facts-container li {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">PawCare <img src="paws.png" width="32"></div>
+    <nav class="nav-menu">   
+      <a href="index.html">Home</a>
+      <div class="dropdown">
+        <a href="adopt.html" class="dropbtn">Find a Pet ▾</a>
+        <div class="dropdown-content">
+          <a href="dog-page.html">Dog</a>
+          <a href="cat-page.html">Cat</a>
+          <a href="bird-page.html">Bird</a>
+          <a href="fish-page.html">Fish</a>
+        </div>
+      </div>
+      <a href="accessories.html">Pet Accessories</a>
+      <a href="medicare.html">Pet Medicare</a>
+      <a href="about.html">About</a>
+      <a href="contact (1).html">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ADOPTION FACTS CONTENT -->
+  <div class="facts-container">
+    <h1>📋 Adoption Facts</h1>
+    <p>Here are some important facts to know before and after adopting a pet. Being informed helps ensure a smooth transition and happy life for both you and your new pet.</p>
+
+    <div class="section">
+      <h2>1. Shelters & Rescues</h2>
+      <ul>
+        <li>Millions of pets are waiting in shelters for adoption worldwide.</li>
+        <li>Many shelters offer medical care, vaccinations, and spaying/neutering before adoption.</li>
+        <li>Rescues often specialize in specific breeds or types of pets.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>2. Benefits of Adoption</h2>
+      <ul>
+        <li>Saving a life: adoption gives pets a second chance.</li>
+        <li>Cost-effective compared to buying from breeders.</li>
+        <li>Support responsible pet ownership and reduce overpopulation.</li>
+        <li>Adopted pets often show great loyalty and affection.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>3. Adoption Process</h2>
+      <ul>
+        <li>Most shelters require an application form and basic home check.</li>
+        <li>Expect interviews or discussions about your lifestyle and preferences.</li>
+        <li>Some pets may require trial periods before final adoption.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>4. Preparing for Adoption</h2>
+      <ul>
+        <li>Prepare your home with essentials: bed, food, toys, litter box (for cats).</li>
+        <li>Pet-proof your home for safety.</li>
+        <li>Plan your schedule for bonding, training, and exercise.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>5. Long-Term Commitment</h2>
+      <ul>
+        <li>Adoption is a lifelong responsibility.</li>
+        <li>Consider costs: food, medical care, grooming, training.</li>
+        <li>Pets require emotional attention and social interaction daily.</li>
+      </ul>
+    </div>
+
+    <a href="adopt.html" class="btn">Back to Adoption</a>
+  </div>
+
+  <!-- FOOTER -->
+  <!-- FOOTER -->
+<!-- ADVANCED AI-STYLE FOOTER -->
+<footer class="main-footer">
+  <div class="footer-container">
+    <div class="footer-col">
+      <h2 class="logo">PawCare <img src="paws(1).png" alt="paws" width="32" height="32"></h2>
+      <p>Your trusted platform for pet adoption & care tips.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>QUICK LINKS</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="accessories.html">Pet Accessories</a></li>
+        <li><a href="medicare.html">Pet services</a></li>
+        <li><a href="contact (1).html">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>ABOUT PETS</h4>
+      <ul>
+        <li><a href="dog-page.html">Dog Adoption</a></li>
+        <li><a href="cat-page.html">Cat Adoption</a></li>
+        <li><a href="bird-page.html">Bird Adoption</a></li>
+        <li><a href="fish-page.html">Fish Adoption</a></li>
+      </ul>
+    </div>
+   <div class="footer-col">
+      <h4>FOR PET ADPTION</LInk></h4>
+      <ul>
+        <li><a href="adoptiochecklist.html"> Adoption Checklist</a></li>
+        <li><a href="caretips.html">Pet Care Tips</a></li>
+        <li><a href="adoptionfacts.html">Adoption Facts</a></li>
+        <li><a href="adoptpage.html">Adoption page</a></li>
+      </ul>
+    </div>
+     <div class="footer-col">
+      <h4>NEWSLETTER</h4>
+      <p>Subscribe to get the latest pet care tips & adoption news:</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>©2026 PawCare.com | All rights reserved</p>
+    <div class="socials">
+      <a href="https://facebook.com/PawCare" target="_blank">
+      <img src="facebook.png" alt="Facebook" width="16" height="16">
+    </a>
+    <a href="https://twitter.com/PawCare" target="_blank">
+      <img src="twitter.png" alt="Twitter" width="16" height="16">
+    </a>
+    <a href="https://instagram.com/PawCare" target="_blank">
+      <img src="instagram(1).png" alt="Instagram" width="16" height="16">
+    </a>
+    <a href="https://youtube.com/PawCare" target="_blank">
+      <img src="youtube.png" alt="YouTube" width="16" height="16">
+    </a>
+
+  </div>
+
+</footer>
+</body>
+</html>

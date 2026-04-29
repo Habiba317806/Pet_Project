@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PawCare | Adoption Admin Panel</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { background:#f8f4f0; font-family:'Arial',sans-serif; margin:0; }
+  .admin-wrap { max-width:1100px; margin:30px auto; padding:0 20px; }
+  h1 { color:#6B3F2A; text-align:center; margin-bottom:6px; font-size:2em; }
+  .subtitle { text-align:center; color:#999; margin-bottom:28px; font-size:.95em; }
+
+  /* STATS */
+  .stats { display:flex; gap:16px; margin-bottom:28px; flex-wrap:wrap; }
+  .stat-card { flex:1; min-width:140px; background:#fff; border-radius:14px; padding:18px 22px;
+    box-shadow:0 3px 12px rgba(0,0,0,.07); text-align:center; border-top:4px solid #F5C842; }
+  .stat-card .num { font-size:2.2em; font-weight:800; color:#6B3F2A; }
+  .stat-card .lbl { font-size:.82em; color:#999; margin-top:4px; text-transform:uppercase; letter-spacing:.5px; }
+
+  /* FILTER BAR */
+  .filter-bar { display:flex; gap:10px; margin-bottom:18px; flex-wrap:wrap; align-items:center; }
+  .filter-bar select, .filter-bar input { padding:8px 12px; border:1px solid #ddd; border-radius:8px; font-size:.9em; }
+  .filter-bar button { padding:8px 18px; border:none; border-radius:8px; cursor:pointer; font-size:.9em; font-weight:600; }
+  .btn-clear { background:#eee; color:#555; }
+  .btn-export { background:#F5C842; color:#fff; }
+  .btn-export:hover { background:#E8A838; }
+
+  /* TABLE */
+  .table-wrap { background:#fff; border-radius:14px; box-shadow:0 3px 12px rgba(0,0,0,.07); overflow:hidden; }
+  table { width:100%; border-collapse:collapse; }
+  th { background:#6B3F2A; color:#fff; padding:13px 14px; text-align:left; font-size:.88em; text-transform:uppercase; letter-spacing:.5px; }
+  td { padding:12px 14px; border-bottom:1px solid #f0ebe6; font-size:.9em; vertical-align:middle; }
+  tr:last-child td { border-bottom:none; }
+  tr:hover td { background:#fdf9f5; }
+
+  /* STATUS BADGES */
+  .badge { display:inline-block; padding:3px 12px; border-radius:20px; font-size:.8em; font-weight:700; cursor:pointer; }
+  .badge-Pending  { background:#FFF3CD; color:#856404; }
+  .badge-Approved { background:#D1FAE5; color:#065F46; }
+  .badge-Rejected { background:#FEE2E2; color:#991B1B; }
+
+  /* PET THUMB */
+  .pet-thumb { width:44px; height:44px; object-fit:cover; border-radius:8px; border:2px solid #F5C842; }
+
+  /* ACTION BUTTONS */
+  .btn-del { background:none; border:none; cursor:pointer; color:#dc2626; font-size:1.1em; }
+  .btn-view { background:none; border:none; cursor:pointer; color:#2563eb; font-size:1.1em; text-decoration:underline; font-size:.85em; }
+
+  /* MODAL */
+  .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:999; justify-content:center; align-items:center; }
+  .modal.open { display:flex; }
+  .modal-box { background:#fff; border-radius:16px; padding:30px; max-width:560px; width:90%; max-height:85vh; overflow-y:auto; position:relative; }
+  .modal-box h2 { color:#6B3F2A; margin-bottom:16px; }
+  .modal-close { position:absolute; top:14px; right:18px; font-size:1.4em; cursor:pointer; color:#999; border:none; background:none; }
+  .detail-row { display:flex; gap:10px; border-bottom:1px solid #f0ebe6; padding:8px 0; font-size:.9em; }
+  .detail-row .key { font-weight:700; color:#6B3F2A; min-width:160px; }
+  .empty { text-align:center; padding:60px; color:#bbb; font-size:1.1em; }
+
+  /* PASSWORD GATE */
+  .gate { position:fixed; inset:0; background:#f8f4f0; z-index:9999; display:flex; align-items:center; justify-content:center; }
+  .gate-box { background:#fff; border-radius:16px; padding:40px; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,.1); max-width:380px; width:90%; }
+  .gate-box h2 { color:#6B3F2A; margin-bottom:6px; }
+  .gate-box p { color:#999; margin-bottom:20px; font-size:.9em; }
+  .gate-box input { width:100%; padding:12px; border:1px solid #ddd; border-radius:8px; font-size:1em; margin-bottom:12px; box-sizing:border-box; }
+  .gate-box button { width:100%; padding:12px; background:#F5C842; color:#fff; border:none; border-radius:8px; font-size:1em; font-weight:700; cursor:pointer; }
+  .gate-box button:hover { background:#E8A838; }
+  .gate-error { color:#dc2626; font-size:.85em; margin-top:8px; display:none; }
+</style>
+</head>
+<body>
+
+<!-- PASSWORD GATE -->
+<div class="gate" id="gate">
+  <div class="gate-box">
+    <div style="font-size:2.5em;">🐾</div>
+    <h2>PawCare Admin</h2>
+    <p>Enter admin password to access the adoption dashboard.</p>
+    <input type="password" id="passInput" placeholder="Password" onkeydown="if(event.key==='Enter')checkPass()">
+    <button onclick="checkPass()">Login →</button>
+    <div class="gate-error" id="gateError">Incorrect password. Try again.</div>
+  </div>
+</div>
+
+<header class="navbar">
+  <div class="logo">PawCare <img src="paws.png" width="32"></div>
+  <nav class="nav-menu">
+    <a href="index.html">Home</a>
+    <a href="dog-page.html">Dogs</a>
+    <a href="cat-page.html">Cats</a>
+    <a href="bird-page.html">Birds</a>
+    <a href="fish-page.html">Fish</a>
+  </nav>
+</header>
+
+<div class="admin-wrap">
+  <h1>🛠️ Adoption Admin Panel</h1>
+  <p class="subtitle">Manage all adoption applications submitted through PawCare</p>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat-card"><div class="num" id="statTotal">0</div><div class="lbl">Total Applications</div></div>
+    <div class="stat-card"><div class="num" id="statPending">0</div><div class="lbl">Pending</div></div>
+    <div class="stat-card"><div class="num" id="statApproved">0</div><div class="lbl">Approved</div></div>
+    <div class="stat-card"><div class="num" id="statRejected">0</div><div class="lbl">Rejected</div></div>
+    <div class="stat-card"><div class="num" id="statDogs">0</div><div class="lbl">Dogs</div></div>
+    <div class="stat-card"><div class="num" id="statCats">0</div><div class="lbl">Cats</div></div>
+    <div class="stat-card"><div class="num" id="statBirds">0</div><div class="lbl">Birds</div></div>
+    <div class="stat-card"><div class="num" id="statFish">0</div><div class="lbl">Fish</div></div>
+  </div>
+
+  <!-- FILTER BAR -->
+  <div class="filter-bar">
+    <input type="text" id="searchInput" placeholder="🔍 Search by name or pet..." oninput="renderTable()">
+    <select id="filterAnimal" onchange="renderTable()">
+      <option value="">All Animals</option>
+      <option value="dog">🐶 Dog</option>
+      <option value="cat">🐱 Cat</option>
+      <option value="bird">🐦 Bird</option>
+      <option value="fish">🐟 Fish</option>
+    </select>
+    <select id="filterStatus" onchange="renderTable()">
+      <option value="">All Status</option>
+      <option value="Pending">Pending</option>
+      <option value="Approved">Approved</option>
+      <option value="Rejected">Rejected</option>
+    </select>
+    <button class="btn-clear" onclick="clearFilters()">Clear</button>
+    <button class="btn-export" onclick="exportCSV()">⬇ Export CSV</button>
+    <button class="btn-clear" onclick="if(confirm('Delete ALL applications?')) { localStorage.removeItem(\'pawcare_applications\'); location.reload(); }">🗑 Clear All</button>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Pet</th>
+          <th>Applicant</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Animal</th>
+          <th>Date</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="modal" id="detailModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h2 id="modalTitle">Application Details</h2>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+// ── PASSWORD ─────────────────────────────
+const ADMIN_PASS = "pawcare2026"; // change this!
+function checkPass() {
+  const v = document.getElementById('passInput').value;
+  if (v === ADMIN_PASS) {
+    document.getElementById('gate').style.display = 'none';
+    loadData();
+  } else {
+    document.getElementById('gateError').style.display = 'block';
+  }
+}
+
+// ── DATA ─────────────────────────────────
+let apps = [];
+function loadData() {
+  apps = JSON.parse(localStorage.getItem('pawcare_applications') || '[]');
+  updateStats();
+  renderTable();
+}
+
+function save() {
+  localStorage.setItem('pawcare_applications', JSON.stringify(apps));
+}
+
+// ── STATS ────────────────────────────────
+function updateStats() {
+  document.getElementById('statTotal').textContent    = apps.length;
+  document.getElementById('statPending').textContent  = apps.filter(a=>a.status==='Pending').length;
+  document.getElementById('statApproved').textContent = apps.filter(a=>a.status==='Approved').length;
+  document.getElementById('statRejected').textContent = apps.filter(a=>a.status==='Rejected').length;
+  document.getElementById('statDogs').textContent     = apps.filter(a=>a.animal==='dog').length;
+  document.getElementById('statCats').textContent     = apps.filter(a=>a.animal==='cat').length;
+  document.getElementById('statBirds').textContent    = apps.filter(a=>a.animal==='bird').length;
+  document.getElementById('statFish').textContent     = apps.filter(a=>a.animal==='fish').length;
+}
+
+// ── TABLE RENDER ─────────────────────────
+function renderTable() {
+  const search = document.getElementById('searchInput').value.toLowerCase();
+  const animal = document.getElementById('filterAnimal').value;
+  const status = document.getElementById('filterStatus').value;
+
+  const filtered = apps.filter(a => {
+    const name = (a['field_First Name'] || '') + ' ' + (a['field_Last Name'] || '');
+    const matchSearch = !search || name.toLowerCase().includes(search) || (a.pet||'').toLowerCase().includes(search);
+    const matchAnimal = !animal || a.animal === animal;
+    const matchStatus = !status || a.status === status;
+    return matchSearch && matchAnimal && matchStatus;
+  });
+
+  const tbody = document.getElementById('tableBody');
+  if (filtered.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="9" class="empty">📭 No applications found</td></tr>';
+    return;
+  }
+
+  const emojiMap = {dog:'🐶', cat:'🐱', bird:'🐦', fish:'🐟'};
+  tbody.innerHTML = filtered.map((a, i) => {
+    const name = ((a['field_First Name']||'') + ' ' + (a['field_Last Name']||'')).trim() || 'Unknown';
+    const email = a['field_Email Address'] || '-';
+    const phone = a['field_Phone Number'] || '-';
+    const emoji = emojiMap[a.animal] || '🐾';
+    const idx = apps.indexOf(a);
+    return `<tr>
+      <td>${i+1}</td>
+      <td>
+        ${a.img ? `<img src="${a.img}" class="pet-thumb" onerror="this.style.display='none'">` : '🐾'}
+        <strong style="margin-left:6px;">${a.pet || 'Unknown'}</strong>
+        <div style="font-size:.78em;color:#999;">${a.breed || ''}</div>
+      </td>
+      <td>${name}</td>
+      <td style="font-size:.85em;">${email}</td>
+      <td style="font-size:.85em;">${phone}</td>
+      <td>${emoji} ${a.animal || '-'}</td>
+      <td style="font-size:.82em;color:#999;">${a.submittedAt || '-'}</td>
+      <td>
+        <span class="badge badge-${a.status}" onclick="cycleStatus(${idx})">${a.status}</span>
+      </td>
+      <td>
+        <button class="btn-view" onclick="viewDetails(${idx})">View</button>
+        <button class="btn-del" onclick="deleteApp(${idx})" title="Delete">🗑</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+// ── STATUS CYCLE ──────────────────────────
+function cycleStatus(idx) {
+  const order = ['Pending', 'Approved', 'Rejected'];
+  const cur = apps[idx].status || 'Pending';
+  apps[idx].status = order[(order.indexOf(cur) + 1) % order.length];
+  save();
+  updateStats();
+  renderTable();
+}
+
+// ── DELETE ────────────────────────────────
+function deleteApp(idx) {
+  if (confirm('Delete this application?')) {
+    apps.splice(idx, 1);
+    save();
+    updateStats();
+    renderTable();
+  }
+}
+
+// ── DETAIL VIEW ───────────────────────────
+function viewDetails(idx) {
+  const a = apps[idx];
+  const skip = ['id','status','img'];
+  let rows = '';
+  for (const [k, v] of Object.entries(a)) {
+    if (skip.includes(k) || !v) continue;
+    const label = k.replace('field_','').replace(/_/g,' ');
+    rows += `<div class="detail-row"><span class="key">${label}</span><span>${v}</span></div>`;
+  }
+  document.getElementById('modalTitle').textContent = '📋 ' + (a.pet || 'Pet') + ' — Application #' + a.id;
+  document.getElementById('modalBody').innerHTML = rows || '<p>No details available.</p>';
+  document.getElementById('detailModal').classList.add('open');
+}
+function closeModal() { document.getElementById('detailModal').classList.remove('open'); }
+
+// ── FILTERS ───────────────────────────────
+function clearFilters() {
+  document.getElementById('searchInput').value = '';
+  document.getElementById('filterAnimal').value = '';
+  document.getElementById('filterStatus').value = '';
+  renderTable();
+}
+
+// ── CSV EXPORT ────────────────────────────
+function exportCSV() {
+  if (!apps.length) { alert('No data to export!'); return; }
+  const keys = Object.keys(apps[0]);
+  const rows = [keys.join(',')];
+  apps.forEach(a => {
+    rows.push(keys.map(k => '"' + String(a[k]||'').replace(/"/g,'""') + '"').join(','));
+  });
+  const blob = new Blob([rows.join('\n')], {type:'text/csv'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'pawcare_applications.csv'; a.click();
+}
+
+// Close modal on outside click
+document.getElementById('detailModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+</script>
+</body>
+</html>

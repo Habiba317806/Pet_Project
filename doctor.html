@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctors | PawCare</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="doctor.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo">PawCare <img src="paws.png" width="32" alt="PawCare"></div>
+  <nav class="nav-menu">
+    <a href="index.html">Home</a>
+    <div class="dropdown">
+      <a href="#" class="dropbtn">Find a Pet</a>
+      <div class="dropdown-content">
+        <a href="dog-page.html">Dog</a>
+        <a href="cat-page.html">Cat</a>
+        <a href="bird-page.html">Bird</a>
+        <a href="fish-page.html">Fish</a>
+      </div>
+    </div>
+    <a href="accessories.html">Pet Accessories</a>
+    <a href="medicare.html">Pet Medicare</a>
+    <a href="about.html">About</a>
+    <a href="contact (1).html">Contact</a>
+  </nav>
+</header>
+
+<section class="hero-home">
+  <div class="hero-content">
+    <span class="hero-badge">Veterinary Team</span>
+    <h1>Choose Your Doctor</h1>
+    <p>Find the right PawCare expert for checkups, vaccinations, and everyday pet wellness.</p>
+  </div>
+</section>
+
+<section class="doctor-page">
+  <div class="doctor-page-header">
+    <p class="section-kicker">Clinic Directory</p>
+    <h1>Choose Your Doctor</h1>
+    <p>Select a doctor and book an appointment with confidence.</p>
+  </div>
+
+  <div class="doctor-search-wrap">
+    <div class="doctor-search-panel">
+      <input type="text" id="searchDoctor" placeholder="Search doctor..." list="doctorList" onkeyup="searchDoctor()" class="doctor-search-input">
+      <datalist id="doctorList">
+        <option value="Dr Ahmed">
+        <option value="Dr Rahman">
+        <option value="Dr Tanjila Hasan">
+        <option value="Dr Lily Debnath">
+      </datalist>
+    </div>
+  </div>
+
+  <section class="doctor-section">
+    <h2>Our Expert Doctors</h2>
+
+    <div class="doctor-slider">
+      <div class="doctor-track">
+        <div class="doctor-card">
+          <img src="doc1.jpg" alt="Dr Ahmed">
+          <span class="doctor-badge">Vaccination</span>
+          <h3>Dr Ahmed</h3>
+          <p>Vaccination Specialist</p>
+          <p class="doctor-meta">5 Years Experience</p>
+          <button class="btn" onclick="bookDoctor('Dr Ahmed')" type="button">Book Now</button>
+        </div>
+
+        <div class="doctor-card">
+          <img src="doc2.jpg" alt="Dr Rahman">
+          <span class="doctor-badge">General Care</span>
+          <h3>Dr Rahman</h3>
+          <p>Pet Expert</p>
+          <p class="doctor-meta">3 Years Experience</p>
+          <button class="btn" onclick="bookDoctor('Dr Rahman')" type="button">Book Now</button>
+        </div>
+
+        <div class="doctor-card">
+          <img src="doc3.jpg" alt="Dr Tanjila Hasan">
+          <span class="doctor-badge">Pet Specialist</span>
+          <h3>Dr Tanjila Hasan</h3>
+          <p>Pet Specialist</p>
+          <p class="doctor-meta">4 Years Experience</p>
+          <button class="btn" onclick="bookDoctor('Dr Tanjila Hasan')" type="button">Book Now</button>
+        </div>
+
+        <div class="doctor-card">
+          <img src="doc4.jpg" alt="Dr Lily Debnath">
+          <span class="doctor-badge">Senior Vet</span>
+          <h3>Dr Lily Debnath</h3>
+          <p>Pet Vaccine Expert</p>
+          <p class="doctor-meta">5 Years Experience</p>
+          <button class="btn" onclick="bookDoctor('Dr Lily Debnath')" type="button">Book Now</button>
+        </div>
+
+        <div class="doctor-card">
+          <img src="doc1.jpg" alt="Dr Ahmed">
+          <span class="doctor-badge">Vaccination</span>
+          <h3>Dr Ahmed</h3>
+          <p>Vaccination Specialist</p>
+          <p class="doctor-meta">5 Years Experience</p>
+          <button class="btn" onclick="bookDoctor('Dr Ahmed')" type="button">Book Now</button>
+        </div>
+
+        <div class="doctor-card">
+          <img src="doc2.jpg" alt="Dr Rahman">
+          <span class="doctor-badge">General Care</span>
+          <h3>Dr Rahman</h3>
+          <p>Pet Expert</p>
+          <p class="doctor-meta">3 Years Experience</p>
+          <button class="btn" onclick="bookDoctor('Dr Rahman')" type="button">Book Now</button>
+        </div>
+
+        <div class="doctor-card">
+          <img src="doc3.jpg" alt="Dr Tanjila Hasan">
+          <span class="doctor-badge">Pet Specialist</span>
+          <h3>Dr Tanjila Hasan</h3>
+          <p>Pet Specialist</p>
+          <p class="doctor-meta">4 Years Experience</p>
+          <button class="btn" onclick="bookDoctor('Dr Tanjila Hasan')" type="button">Book Now</button>
+        </div>
+
+        <div class="doctor-card">
+          <img src="doc4.jpg" alt="Dr Lily Debnath">
+          <span class="doctor-badge">Senior Vet</span>
+          <h3>Dr Lily Debnath</h3>
+          <p>Pet Vaccine Expert</p>
+          <p class="doctor-meta">5 Years Experience</p>
+          <button class="btn" onclick="bookDoctor('Dr Lily Debnath')" type="button">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="doctor-back">
+      <a href="medicare.html">
+        <button class="btn" onclick="goBackDoctor()" type="button">Back</button>
+      </a>
+    </div>
+  </section>
+</section>
+
+<!-- FOOTER -->
+<!-- ADVANCED AI-STYLE FOOTER -->
+<footer class="main-footer">
+  <div class="footer-container">
+    <div class="footer-col">
+      <h2 class="logo">PawCare <img src="paws(1).png" alt="paws" width="32" height="32"></h2>
+      <p>Your trusted platform for pet adoption & care tips.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>QUICK LINKS</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="accessories.html">Pet Accessories</a></li>
+        <li><a href="medicare.html">Pet services</a></li>
+        <li><a href="contact (1).html">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>ABOUT PETS</h4>
+      <ul>
+        <li><a href="dog-page.html">Dog Adoption</a></li>
+        <li><a href="cat-page.html">Cat Adoption</a></li>
+        <li><a href="bird-page.html">Bird Adoption</a></li>
+        <li><a href="fish-page.html">Fish Adoption</a></li>
+      </ul>
+    </div>
+   <div class="footer-col">
+      <h4>FOR PET ADPTION</LInk></h4>
+      <ul>
+        <li><a href="adoptiochecklist.html"> Adoption Checklist</a></li>
+        <li><a href="caretips.html">Pet Care Tips</a></li>
+        <li><a href="adoptionfacts.html">Adoption Facts</a></li>
+        <li><a href="adoptpage.html">Adoption page</a></li>
+      </ul>
+    </div>
+     <div class="footer-col">
+      <h4>NEWSLETTER</h4>
+      <p>Subscribe to get the latest pet care tips & adoption news:</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>©2026 PawCare.com | All rights reserved</p>
+    <div class="socials">
+      <a href="https://facebook.com/PawCare" target="_blank">
+      <img src="facebook.png" alt="Facebook" width="16" height="16">
+    </a>
+    <a href="https://twitter.com/PawCare" target="_blank">
+      <img src="twitter.png" alt="Twitter" width="16" height="16">
+    </a>
+    <a href="https://instagram.com/PawCare" target="_blank">
+      <img src="instagram(1).png" alt="Instagram" width="16" height="16">
+    </a>
+    <a href="https://youtube.com/PawCare" target="_blank">
+      <img src="youtube.png" alt="YouTube" width="16" height="16">
+    </a>
+
+  </div>
+
+</footer>
+
+
+
+
+
+
+
+<script>
+function bookDoctor(name){
+  alert("Appointment booked with " + name);
+}
+
+function searchDoctor(){
+  const input = document.getElementById("searchDoctor").value.toLowerCase();
+  const cards = document.querySelectorAll(".doctor-card");
+
+  cards.forEach(card=>{
+    const text = card.innerText.toLowerCase();
+    card.style.display = text.includes(input) ? "block" : "none";
+  });
+}
+</script>
+</body>
+</html>

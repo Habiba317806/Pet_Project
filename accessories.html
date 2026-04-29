@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PawCare | Pet Adoption Platform</title>
+ <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="ass.css">
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="logo">PawCare <img src="paws.png" width="32"></div>
+  <nav class="nav-menu">   
+    <a href="index.html">Home</a>
+    <div class="dropdown">
+  <a href="#" class="dropbtn">Find a Pet ▾</a>
+  
+  <div class="dropdown-content">
+    <a href="dog-page.html">Dog</a>
+    <a href="cat-page.html">Cat</a>
+    <a href="bird-page.html">Bird</a>
+    <a href="fish-page.html">Fish</a>
+  </div>
+</div>
+    <a href="accessories.html">Pet Accessories</a>
+    <a href="medicare.html">Pet Medicare</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="#">Cart 🛒</a>
+
+  </nav>
+</header>
+
+<h1 class="title">Dog Food Collection</h1>
+
+<div class="slider-wrapper">
+<div class="horizontal-slider" id="cat-slider">
+
+<!-- 1 -->
+<div class="food-card" onclick="openPopup('dogfood1.jpg','Puppy Food','Healthy puppy nutrition','৳1200')">
+<div class="image-box">
+<img src="dogfood1.jpg">
+</div>
+<h3>Puppy Food</h3>
+<p class="price">৳1200</p>
+<button>Add to Cart</button>
+</div>
+
+<!-- 2 -->
+<div class="food-card" onclick="openPopup('dogfood2.jpg','Adult Dog Food','Balanced diet','৳1500')">
+<div class="image-box">
+<img src="dogfood2.jpg">
+</div>
+<h3>Adult Food</h3>
+<p class="price">৳1500</p>
+<button>Add to Cart</button>
+</div>
+
+<!-- 3 -->
+<div class="food-card" onclick="openPopup('dogfood3.jpg','Dry Food','Protein rich','৳1350')">
+<div class="image-box">
+<img src="dogfood3.jpg">
+</div>
+<h3>Dry Food</h3>
+<p class="price">৳1350</p>
+<button>Add to Cart</button>
+</div>
+
+<!-- 4 -->
+<div class="food-card" onclick="openPopup('dogfood4.jpg','Premium Food','','৳1800')">
+<div class="image-box">
+<img src="dogfood4.jpg">
+</div>
+<h3>Premium</h3>
+<p class="price">৳1800</p>
+<button>Add to Cart</button>
+</div>
+
+<!-- 5 -->
+<div class="food-card" onclick="openPopup('dogfood5.jpg','Chicken Flavor','','৳1400')">
+<div class="image-box">
+<img src="dogfood5.jpg">
+</div>
+<h3>Chicken</h3>
+<p class="price">৳1400</p>
+<button>Add to Cart</button>
+</div>
+
+<!-- 6 -->
+<div class="food-card">
+<div class="image-box">
+<img src="dogfood6.jpg">
+</div>
+<h3>Beef Food</h3>
+<p class="price">৳1550</p>
+<button>Add to Cart</button>
+</div>
+
+<!-- 7 -->
+<div class="food-card">
+<div class="image-box">
+<img src="dogfood7.jpg">
+</div>
+<h3>Mini Breed</h3>
+<p class="price">৳1250</p>
+<button>Add to Cart</button>
+</div>
+
+<!-- 8 -->
+<div class="food-card">
+<div class="image-box">
+<img src="dogfood8.jpg">
+</div>
+<h3>Energy Food</h3>
+<p class="price">৳1650</p>
+<button>Add to Cart</button>
+</div>
+
+</div>
+</div>
+
+<h1 class="title">Cat Food Collection</h1>
+
+<!-- SLIDER -->
+<div class="slider-wrapper">
+<div class="horizontal-slider" id="slider">
+
+<!-- 1 -->
+<div class="food-card">
+<div class="image-box">
+<img src="catfood1.jpg">
+</div>
+<h3>Kitten Food</h3>
+<p class="price">৳950</p>
+<button>Add to Cart</button>
+</div>
+
+<!-- 2 -->
+<div class="food-card">
+<div class="image-box">
+<img src="catfood2.jpg">
+</div>
+<h3>Adult Cat Food</h3>
+<p class="price">৳1100</p>
+<button>Add to Cart</button>
+</div>
+
+<!-- 3 -->
+<div class="food-card">
+<div class="image-box">
+<img src="catfood3.jpg">
+</div>
+<h3>Dry Cat Food</h3>
+<p class="price">৳1050</p>
+<button>Add to Cart</button>
+</div>
+
+<!-- 4 -->
+<div class="food-card">
+<div class="image-box">
+<img src="catfood4.jpg">
+</div>
+<h3>Premium Cat Food</h3>
+<p class="price">৳1300</p>
+<button>Add to Cart</button>
+</div>
+
+<!-- 5 -->
+<div class="food-card">
+<div class="image-box">
+<img src="catfood5.jpg">
+</div>
+<h3>Fish Flavor</h3>
+<p class="price">৳1200</p>
+<button>Add to Cart</button>
+</div>
+
+<!-- 6 -->
+<div class="food-card">
+<div class="image-box">
+<img src="catfood6.jpg">
+</div>
+<h3>Chicken Cat Food</h3>
+<p class="price">৳1150</p>
+<button>Add to Cart</button>
+</div>
+
+<!-- 7 -->
+<div class="food-card">
+<div class="image-box">
+<img src="catfood7.jpg">
+</div>
+<h3>Indoor Cat Food</h3>
+<p class="price">৳1250</p>
+<button>Add to Cart</button>
+</div>
+
+<!-- 8 -->
+<div class="food-card">
+<div class="image-box">
+<img src="catfood8.jpg">
+</div>
+<h3>Energy Cat Food</h3>
+<p class="price">৳1350</p>
+<button>Add to Cart</button>
+</div>
+
+</div>
+</div>
+
+<h1 class="title">Bird Food Collection</h1>
+
+<div class="slider-wrapper">
+  <div class="horizontal-slider" id="bird-slider">
+
+    <!-- 1 -->
+    <div class="food-card" onclick="openPopup('birdfood1.jpg','Parrot Mix','Healthy for parrots','৳900')">
+      <div class="image-box">
+        <img src="birdfood1.png" alt="Parrot Mix">
+      </div>
+      <h3>Parrot Mix</h3>
+      <p class="price">৳900</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- 2 -->
+    <div class="food-card" onclick="openPopup('birdfood2.jpg','Canary Food','Rich in vitamins','৳850')">
+      <div class="image-box">
+        <img src="birdfood2.png" alt="Canary Food">
+      </div>
+      <h3>Canary Food</h3>
+      <p class="price">৳850</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- 3 -->
+    <div class="food-card" onclick="openPopup('birdfood3.jpg','Finch Seeds','Protein rich','৳800')">
+      <div class="image-box">
+        <img src="birdfood3.png" alt="Finch Seeds">
+      </div>
+      <h3>Finch Seeds</h3>
+      <p class="price">৳800</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- 4 -->
+    <div class="food-card" onclick="openPopup('birdfood4.jpg','Cockatiel Mix','Balanced nutrition','৳950')">
+      <div class="image-box">
+        <img src="birdfood4.png" alt="Cockatiel Mix">
+      </div>
+      <h3>Cockatiel Mix</h3>
+      <p class="price">৳950</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- 5 -->
+    <div class="food-card" onclick="openPopup('birdfood5.jpg','Budgie Food','Vitamins & Minerals','৳880')">
+      <div class="image-box">
+        <img src="birdfood5.png" alt="Budgie Food">
+      </div>
+      <h3>Budgie Food</h3>
+      <p class="price">৳880</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- 6 -->
+    <div class="food-card" onclick="openPopup('birdfood6.jpg','Exotic Bird Mix','High energy','৳1200')">
+      <div class="image-box">
+        <img src="birdfood6.png" alt="Exotic Bird Mix">
+      </div>
+      <h3>Exotic Bird Mix</h3>
+      <p class="price">৳1200</p>
+      <button>Add to Cart</button>
+    </div>
+
+  </div>
+</div>
+
+<h1 class="title">Fish Food Collection</h1>
+
+<div class="slider-wrapper">
+  <div class="horizontal-slider" id="fish-slider">
+
+    <!-- 1 -->
+    <div class="food-card" onclick="openPopup('fishfood1.jpg','Tetra Flakes','Healthy flakes for tetra','৳700')">
+      <div class="image-box">
+        <img src="fishfood1.png" alt="Tetra Flakes">
+      </div>
+      <h3>Tetra Flakes</h3>
+      <p class="price">৳700</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- 2 -->
+    <div class="food-card" onclick="openPopup('fishfood2.jpg','Goldfish Pellets','Vitamin-rich','৳750')">
+      <div class="image-box">
+        <img src="fishfood2.png" alt="Goldfish Pellets">
+      </div>
+      <h3>Goldfish Pellets</h3>
+      <p class="price">৳750</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- 3 -->
+    <div class="food-card" onclick="openPopup('fishfood3.jpg','Betta Food','Protein-packed','৳800')">
+      <div class="image-box">
+        <img src="fishfood3.png" alt="Betta Food">
+      </div>
+      <h3>Betta Food</h3>
+      <p class="price">৳800</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- 4 -->
+    <div class="food-card" onclick="openPopup('fishfood4.jpg','Shrimp Pellets','High protein','৳900')">
+      <div class="image-box">
+        <img src="fishfood4.png" alt="Shrimp Pellets">
+      </div>
+      <h3>Shrimp Pellets</h3>
+      <p class="price">৳900</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- 5 -->
+    <div class="food-card" onclick="openPopup('fishfood5.jpg','Cichlid Food','Balanced diet','৳950')">
+      <div class="image-box">
+        <img src="fishfood5.png" alt="Cichlid Food">
+      </div>
+      <h3>Cichlid Food</h3>
+      <p class="price">৳950</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- 6 -->
+    <div class="food-card" onclick="openPopup('fishfood6.jpg','Floating Pellets','Easy feeding','৳800')">
+      <div class="image-box">
+        <img src="fishfood6.png" alt="Floating Pellets">
+      </div>
+      <h3>Floating Pellets</h3>
+      <p class="price">৳800</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- 7 -->
+    <div class="food-card" onclick="openPopup('fishfood7.jpg','Tropical Flakes','Vitamins & minerals','৳850')">
+      <div class="image-box">
+        <img src="fishfood7.png" alt="Tropical Flakes">
+      </div>
+      <h3>Tropical Flakes</h3>
+      <p class="price">৳850</p>
+      <button>Add to Cart</button>
+    </div>
+
+  </div>
+</div>
+<h1 class="title">Pet Toys Collection</h1>
+
+<div class="slider-wrapper">
+  <div class="horizontal-slider" id="toy-slider">
+
+    <!-- 1 to 15 -->
+    <div class="food-card" onclick="openPopup('toy1.jpg','Squeaky Ball','','৳500')">
+      <div class="image-box"><img src="toy1.png" alt="Squeaky Ball"></div>
+      <h3>Squeaky Ball</h3>
+      <p class="price">৳500</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="food-card" onclick="openPopup('toy2.jpg','Chew Bone','','৳550')">
+      <div class="image-box"><img src="toy2.png" alt="Chew Bone"></div>
+      <h3>Chew Bone</h3>
+      <p class="price">৳550</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="food-card" onclick="openPopup('toy3.jpg','Rope Toy','','৳600')">
+      <div class="image-box"><img src="toy3.png" alt="Rope Toy"></div>
+      <h3>Rope Toy</h3>
+      <p class="price">৳600</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="food-card" onclick="openPopup('toy4.jpg','Tennis Ball','','৳400')">
+      <div class="image-box"><img src="toy4.png" alt="Tennis Ball"></div>
+      <h3>Tennis Ball</h3>
+      <p class="price">৳400</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="food-card" onclick="openPopup('toy5.jpg','Plush Toy','','৳700')">
+      <div class="image-box"><img src="toy5.png" alt="Plush Toy"></div>
+      <h3>Plush Toy</h3>
+      <p class="price">৳700</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="food-card" onclick="openPopup('toy6.jpg','Interactive Ball','','৳800')">
+      <div class="image-box"><img src="toy6.png" alt="Interactive Ball"></div>
+      <h3>Interactive Ball</h3>
+      <p class="price">৳800</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="food-card" onclick="openPopup('toy7.jpg','Frisbee','','৳650')">
+      <div class="image-box"><img src="toy7.png" alt="Frisbee"></div>
+      <h3>Frisbee</h3>
+      <p class="price">৳650</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="food-card" onclick="openPopup('toy8.jpg','Rubber Bone','','৳550')">
+      <div class="image-box"><img src="toy8.png" alt="Rubber Bone"></div>
+      <h3>Rubber Bone</h3>
+      <p class="price">৳550</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="food-card" onclick="openPopup('toy9.jpg','Cat Wand','','৳500')">
+      <div class="image-box"><img src="toy9.png" alt="Cat Wand"></div>
+      <h3>Cat Wand</h3>
+      <p class="price">৳500</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="food-card" onclick="openPopup('toy10.jpg','Laser Pointer','','৳450')">
+      <div class="image-box"><img src="toy10.png" alt="Laser Pointer"></div>
+      <h3>Laser Pointer</h3>
+      <p class="price">৳450</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="food-card" onclick="openPopup('toy11.jpg','Cat Tunnel','','৳900')">
+      <div class="image-box"><img src="toy11.png" alt="Cat Tunnel"></div>
+      <h3>Cat Tunnel</h3>
+      <p class="price">৳900</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="food-card" onclick="openPopup('toy12.jpg','Chew Ring','','৳600')">
+      <div class="image-box"><img src="toy12.png" alt="Chew Ring"></div>
+      <h3>Chew Ring</h3>
+      <p class="price">৳600</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="food-card" onclick="openPopup('toy13.jpg','Puzzle Toy','','৳850')">
+      <div class="image-box"><img src="toy13.png" alt="Puzzle Toy"></div>
+      <h3>Puzzle Toy</h3>
+      <p class="price">৳850</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="food-card" onclick="openPopup('toy14.jpg','Bird Swing','','৳700')">
+      <div class="image-box"><img src="toy14.png" alt="Bird Swing"></div>
+      <h3>Bird Swing</h3>
+      <p class="price">৳700</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="food-card" onclick="openPopup('toy15.jpg','Chew Ball','','৳650')">
+      <div class="image-box"><img src="toy15.png" alt="Chew Ball"></div>
+      <h3>Chew Ball</h3>
+      <p class="price">৳650</p>
+      <button>Add to Cart</button>
+    </div>
+
+  </div>
+</div>
+
+<h1 class="title">Other Pet Accessories</h1>
+
+<div class="slider-wrapper">
+<div class="horizontal-slider" id="ass-slider">
+
+<!-- 1 -->
+<div class="food-card">
+<div class="image-box"><img src="ass1.png"></div>
+<h3>Cat body harness & leash</h3>
+<p class="price">৳450</p>
+<button>Add to Cart</button>
+</div>
+
+<!-- 2 -->
+<div class="food-card">
+<div class="image-box"><img src="ass2.png"></div>
+<h3>pet Shower Masseger</h3>
+<p class="price">৳500</p>
+<button>Add to Cart</button>
+</div>
+
+<!-- 3 -->
+<div class="food-card">
+<div class="image-box"><img src="ass3.jpg"></div>
+<h3>Bird Cage</h3>
+<p class="price">৳550</p>
+<button>Add to Cart</button>
+</div>
+<!-- 4-22 -->
+<div class="food-card"><div class="image-box"><img src="ass4.jpg"></div><h3>Fish Accqurium</h3><p class="price">৳600</p><button>Add to Cart</button></div>
+
+<div class="food-card"><div class="image-box"><img src="ass5.jpg"></div><h3>Blue Accqurium</h3><p class="price">৳650</p><button>Add to Cart</button></div>
+
+<div class="food-card"><div class="image-box"><img src="ass6.jpg"></div><h3>Bird Cage</h3><p class="price">৳700</p><button>Add to Cart</button></div>
+
+<div class="food-card"><div class="image-box"><img src="ass7.jpg"></div><h3>Large Accqurium</h3><p class="price">৳750</p><button>Add to Cart</button></div>
+
+<div class="food-card"><div class="image-box"><img src="ass8.jpg"></div><h3>Large Cage</h3><p class="price">৳800</p><button>Add to Cart</button></div>
+
+<div class="food-card"><div class="image-box"><img src="ass9.jpg"></div><h3>Medium Accqurium</h3><p class="price">৳850</p><button>Add to Cart</button></div>
+
+<div class="food-card"><div class="image-box"><img src="ass10.png"></div><h3>Cat Cage</h3><p class="price">৳900</p><button>Add to Cart</button></div>
+
+<div class="food-card"><div class="image-box"><img src="ass11.jpg"></div><h3>Round Accqurium</h3><p class="price">৳950</p><button>Add to Cart</button></div>
+
+<div class="food-card"><div class="image-box"><img src="ass12.png"></div><h3>Fluffy Cat Bed</h3><p class="price">৳1000</p><button>Add to Cart</button></div>
+
+<div class="food-card"><div class="image-box"><img src="ass13.png"></div><h3>Fluffy Dog Bed</h3><p class="price">৳1050</p><button>Add to Cart</button></div>
+
+<div class="food-card"><div class="image-box"><img src="ass14.png"></div><h3>Fluffy Dog Bed</h3><p class="price">৳1100</p><button>Add to Cart</button></div>
+
+<div class="food-card"><div class="image-box"><img src="ass15.png"></div><h3>Fluffy Dog Bed</h3><p class="price">৳1150</p><button>Add to Cart</button></div>
+
+<div class="food-card"><div class="image-box"><img src="ass16.png"></div><h3>Butterfly Harness</h3><p class="price">৳1200</p><button>Add to Cart</button></div>
+
+<div class="food-card"><div class="image-box"><img src="ass17.png"></div><h3>Nail Clipper</h3><p class="price">৳1250</p><button>Add to Cart</button></div>
+
+<div class="food-card"><div class="image-box"><img src="ass18.png"></div><h3>Cat Bag Carrier</h3><p class="price">৳1300</p><button>Add to Cart</button></div>
+
+<div class="food-card"><div class="image-box"><img src="ass19.png"></div><h3>Cat Box Carrier</h3><p class="price">৳1350</p><button>Add to Cart</button></div>
+
+<div class="food-card"><div class="image-box"><img src="ass20.png"></div><h3>Pet Bowl</h3><p class="price">৳1400</p><button>Add to Cart</button></div>
+
+<div class="food-card"><div class="image-box"><img src="ass21.png"></div><h3>Cat Collar</h3><p class="price">৳1450</p><button>Add to Cart</button></div>
+
+<div class="food-card"><div class="image-box"><img src="ass22.png"></div><h3>Bird Cage</h3><p class="price">৳1500</p><button>Add to Cart</button></div>
+
+</div>
+</div>
+
+<!-- FOOTER -->
+<!-- ADVANCED AI-STYLE FOOTER -->
+<footer class="main-footer">
+  <div class="footer-container">
+    <div class="footer-col">
+      <h2 class="logo">PawCare <img src="paws(1).png" alt="paws" width="32" height="32"></h2>
+      <p>Your trusted platform for pet adoption & care tips.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>QUICK LINKS</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="accessories.html">Pet Accessories</a></li>
+        <li><a href="medicare.html">Pet services</a></li>
+        <li><a href="contact (1).html">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>ABOUT PETS</h4>
+      <ul>
+        <li><a href="dog-page.html">Dog Adoption</a></li>
+        <li><a href="cat-page.html">Cat Adoption</a></li>
+        <li><a href="bird-page.html">Bird Adoption</a></li>
+        <li><a href="fish-page.html">Fish Adoption</a></li>
+      </ul>
+    </div>
+   <div class="footer-col">
+      <h4>FOR PET ADPTION</LInk></h4>
+      <ul>
+        <li><a href="adoptiochecklist.html"> Adoption Checklist</a></li>
+        <li><a href="caretips.html">Pet Care Tips</a></li>
+        <li><a href="adoptionfacts.html">Adoption Facts</a></li>
+        <li><a href="adoptpage.html">Adoption page</a></li>
+      </ul>
+    </div>
+     <div class="footer-col">
+      <h4>NEWSLETTER</h4>
+      <p>Subscribe to get the latest pet care tips & adoption news:</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>©2026 PawCare.com | All rights reserved</p>
+    <div class="socials">
+      <a href="https://facebook.com/PawCare" target="_blank">
+      <img src="facebook.png" alt="Facebook" width="16" height="16">
+    </a>
+    <a href="https://twitter.com/PawCare" target="_blank">
+      <img src="twitter.png" alt="Twitter" width="16" height="16">
+    </a>
+    <a href="https://instagram.com/PawCare" target="_blank">
+      <img src="instagram(1).png" alt="Instagram" width="16" height="16">
+    </a>
+    <a href="https://youtube.com/PawCare" target="_blank">
+      <img src="youtube.png" alt="YouTube" width="16" height="16">
+    </a>
+
+  </div>
+
+</footer>
+<script>
+const cards = document.querySelectorAll('.category-card');
+window.addEventListener('scroll', ()=>{
+  cards.forEach(card=>{
+    const top = card.getBoundingClientRect().top;
+    if(top < window.innerHeight - 80){
+      card.classList.add('show');
+    }
+  });
+});
+</script>
+
+
+<script src="accessories.js"> </script>
+
+</body>
+</html>

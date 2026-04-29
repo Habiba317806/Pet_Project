@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PawCare | Birds</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="adopt.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="logo">PawCare <img src="paws.png" width="32"></div>
+  <nav class="nav-menu">   
+    <a href="index.html">Home</a>
+    <div class="dropdown">
+  <a href="adopt.html" class="dropbtn">Find a Pet ▾</a>
+  
+  <div class="dropdown-content">
+    <a href="dog-page.html">Dog</a>
+    <a href="cat-page.html">Cat</a>
+    <a href="bird-page.html">Bird</a>
+    <a href="fish-page.html">Fish</a>
+  </div>
+</div>
+    <a href="accessories.html">Pet Accessories</a>
+    <a href="medicare.html">Pet Medicare</a>
+    <a href="about.html">About</a>
+    <a href="contact (1).html">Contact</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero-home">
+  <div class="hero-content">
+    <h1>Find Your New Bird Friend</h1>
+    <p>Birds from trusted shelters and rescues</p>
+  </div>
+</section>
+
+<!-- MAIN -->
+<div class="main-content" style="display:flex; gap:20px; padding:20px;">
+
+<!-- FILTER -->
+<aside class="filter-sidebar">
+  <h3>Filter Birds</h3>
+
+  <form id="pet-filter-form">
+
+    <!-- Breed -->
+    <label>🐦 Breed:</label>
+    <select id="breed">
+      <option value="">Any</option>
+      <option value="parrot">Parrot</option>
+      <option value="pigeon">Pigeon</option>
+      <option value="sparrow">Sparrow</option>
+      <option value="budgerigar">Budgerigar</option>
+      <option value="cockatiel">Cockatiel</option>
+      <option value="lovebird">Lovebird</option>
+      <option value="canary">Canary</option>
+      <option value="peacock">Peacock</option>
+    </select>
+
+    <!-- Age -->
+    <label>🎂 Age:</label>
+    <select id="age">
+      <option value="">Any</option>
+      <option value="young">Young</option>
+      <option value="adult">Adult</option>
+      <option value="senior">Senior</option>
+    </select>
+
+    <!-- Size -->
+    <label>📏 Size:</label>
+    <select id="size">
+      <option value="">Any</option>
+      <option value="small">Small</option>
+      <option value="medium">Medium</option>
+      <option value="large">Large</option>
+    </select>
+
+    <!-- Gender -->
+    <label>⚥ Gender:</label>
+    <select id="gender">
+      <option value="">Any</option>
+      <option value="male">Male</option>
+      <option value="female">Female</option>
+    </select>
+
+    <!-- Color -->
+    <label>🎨 Color:</label>
+    <select id="color">
+      <option value="">Any</option>
+      <option value="green">Green</option>
+      <option value="white">White</option>
+      <option value="blue">Blue</option>
+      <option value="yellow">Yellow</option>
+      <option value="brown">Yellow</option>
+    </select>
+
+    <!-- Shelter -->
+    <label>🏠 Shelter:</label>
+    <select id="shelter">
+      <option value="">Any</option>
+      <option value="shelter1">Happy Paws</option>
+      <option value="rescue1">Safe Haven</option>
+    </select>
+
+    <button type="submit" class="search-btn">🔍 Filter</button>
+  </form>
+</aside>
+
+<!-- CARDS -->
+<section class="category-section dog-listing" id="dogList">
+
+  <div class="dog-card" data-breed="parrot" data-age="young" data-size="medium" data-gender="male" data-color="green" data-shelter="shelter1">
+    <a href="bird1.html"><img src="parrot.jpg"></a>
+    <h3>Rio</h3>
+  </div>
+
+  <div class="dog-card" data-breed="pigeon" data-age="adult" data-size="small" data-gender="female" data-color="white" data-shelter="rescue1">
+    <a href="bird2.html"></a><img src="pigeonw.jpg">
+    <h3>Luna</h3>
+  </div>
+
+   <div class="dog-card" data-breed="budgerigar" data-age="young" data-size="medium" data-gender="female" data-color="blue" data-shelter="shelter1">
+    <a href="bird3.html"><img src="budgerigarn.jpg"></a>
+    <h3>sky</h3>
+  </div>
+
+
+  <div class="dog-card" data-breed="sparrow" data-age="young" data-size="small" data-gender="female" data-color="brown" data-shelter="rescue1">
+    <a href="bird4.html"><img src="sparrow.jpg"></a>
+    <h3>Chirpy</h3>
+  </div>
+
+  <div class="dog-card" data-breed="budgerigar" data-age="young" data-size="small" data-gender="male" data-color="green" data-shelter="shelter1">
+    <a href="bird5.html"><img src="budgerigarg.jpg"></a>
+    <h3>bob</h3>
+  </div>
+
+  <div class="dog-card" data-breed="cockatiel" data-age="adult" data-size="small" data-gender="female" data-color="yellow" data-shelter="rescue1">
+    <a href="bird6.html"><img src="cockatiel.jpg"></a>
+    <h3>Daisy</h3>
+  </div>
+
+  <div class="dog-card" data-breed="lovebird" data-age="young" data-size="small" data-gender="female" data-color="yellow" data-shelter="shelter1">
+    <a href="bird7.html"><img src="lovebird.jpg"></a>
+    <h3>Cocos</h3>
+  </div>
+  <div class="dog-card" data-breed="pigeon" data-age="adult" data-size="small" data-gender="female" data-color="blue" data-shelter="rescue1">
+    <a href="bird8.html"><img src="pigeonb.jpg"></a>
+    <h3>Sunny</h3>
+  </div>
+
+</section>
+
+</div>
+
+<!-- FOOTER -->
+<!-- ADVANCED AI-STYLE FOOTER -->
+<footer class="main-footer">
+  <div class="footer-container">
+    <div class="footer-col">
+      <h2 class="logo">PawCare <img src="paws(1).png" alt="paws" width="32" height="32"></h2>
+      <p>Your trusted platform for pet adoption & care tips.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>QUICK LINKS</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="accessories.html">Pet Accessories</a></li>
+        <li><a href="medicare.html">Pet services</a></li>
+        <li><a href="contact (1).html">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>ABOUT PETS</h4>
+      <ul>
+        <li><a href="dog-page.html">Dog Adoption</a></li>
+        <li><a href="cat-page.html">Cat Adoption</a></li>
+        <li><a href="bird-page.html">Bird Adoption</a></li>
+        <li><a href="fish-page.html">Fish Adoption</a></li>
+      </ul>
+    </div>
+   <div class="footer-col">
+      <h4>FOR PET ADPTION</LInk></h4>
+      <ul>
+        <li><a href="adoptiochecklist.html?animal=bird"> Adoption Checklist</a></li>
+        <li><a href="caretips.html">Pet Care Tips</a></li>
+        <li><a href="adoptionfacts.html">Adoption Facts</a></li>
+        <li><a href="adoptpage.html">Adoption page</a></li>
+      </ul>
+    </div>
+     <div class="footer-col">
+      <h4>NEWSLETTER</h4>
+      <p>Subscribe to get the latest pet care tips & adoption news:</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>©2026 PawCare.com | All rights reserved</p>
+    <div class="socials">
+      <a href="https://facebook.com/PawCare" target="_blank">
+      <img src="facebook.png" alt="Facebook" width="16" height="16">
+    </a>
+    <a href="https://twitter.com/PawCare" target="_blank">
+      <img src="twitter.png" alt="Twitter" width="16" height="16">
+    </a>
+    <a href="https://instagram.com/PawCare" target="_blank">
+      <img src="instagram(1).png" alt="Instagram" width="16" height="16">
+    </a>
+    <a href="https://youtube.com/PawCare" target="_blank">
+      <img src="youtube.png" alt="YouTube" width="16" height="16">
+    </a>
+
+  </div>
+
+</footer>
+<!-- JS -->
+<script src="pet-filter.js"></script>
+
+</body>
+</html>

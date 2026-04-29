@@ -1,0 +1,105 @@
+.signup-body {
+  background: #f2f2f5;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.signup-container {
+  max-width: 450px;
+  margin: 40px auto;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* IMAGE */
+.signup-image {
+  position: relative;
+}
+
+.signup-image img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+}
+
+.signup-title {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: #4a148c;
+  color: white;
+  text-align: center;
+  padding: 12px;
+  font-weight: 600;
+}
+
+/* CONTENT */
+.signup-content {
+  padding: 25px;
+}
+
+.benefits {
+  display: flex;
+  justify-content: space-between;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.benefits span {
+  font-size: 26px;
+}
+
+.benefits p {
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+/* FORM */
+.signup-form input,
+.signup-form select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.signup-form .row {
+  display: flex;
+  gap: 10px;
+}
+
+.signup-form h4 {
+  margin: 15px 0 8px;
+  font-size: 15px;
+}
+
+.checkbox {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.checkbox.small {
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+/* BUTTON */
+.signup-form button {
+  width: 100%;
+  padding: 14px;
+  background: #6a1b9a;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+.signup-form button:hover {
+  background: #7b1fa2;
+}

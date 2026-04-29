@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PawCare | Pet Adoption Platform</title>
+  <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href=".food-slider.css">
+    <link rel="stylesheet" href="dogcatpage.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css"/>
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="logo">PawCare <img src="paws.png" width="32"></div>
+  <nav class="nav-menu">   
+    <a href="index.html">Home</a>
+    <div class="dropdown">
+  <a href="#" class="dropbtn">Find a Pet ▾</a>
+  
+  <div class="dropdown-content">
+    <a href="dog-page.html">Dog</a>
+    <a href="cat-page.html">Cat</a>
+    <a href="bird-page.html">Bird</a>
+    <a href="fish-page.html">Fish</a>
+  </div>
+</div>
+    <a href="accessories.html">Pet Accessories</a>
+    <a href="medicare.html">Pet Medicare</a>
+    <a href="about.html">About</a>
+    <a href="contact (1).html">Contact</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero-home">
+  <div class="hero-content">
+    <h1>Find Your New Best Friend</h1>
+    <p>Browse pets from trusted shelters and rescues</p>
+    <div class="search-box">
+      <input type="text" placeholder="Search dog, cat, breed...">
+      <input type="text" placeholder="Location">
+      <button><img src="magnifier.png" alt="paws" width="16" height="16"></button>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORY CARDS -->
+<section class="category-section" >
+  <a href="dog-page.html">
+    <div class="category-card">
+      <img src="dog(4).png" class="category-img" alt="Dog">
+      <h3>Dogs</h3>
+    </div>
+  </a>
+
+  <a href="cat-page.html">
+    <div class="category-card">
+      <img src="happy.png" class="category-img" alt="Cat">
+      <h3>Cats</h3>
+    </div>
+  </a>
+
+
+  <a href="bird-page.html">
+    <div class="category-card">
+       <img src="dove.png" class="category-img" alt="Bird">
+      <h3>Bird</h3>
+    </div>
+  </a>
+
+  <a href="fish-page.html">
+    <div class="category-card">
+       <img src="fish(1).png" class="category-img" alt="Fish">
+      <h3>Fish</h3>
+    </div>
+  </a>
+</section>
+<section class="about-section">
+
+  <div class="about-container">
+
+    <!-- Left Image -->
+    <div class="about-image">
+      <img src="about1.jpeg" alt="pets">
+    </div>
+
+    <!-- Right Content -->
+    <div class="about-content">
+
+      <p class="about-title">ABOUT US</p>
+      <h1>WE KEEP YOUR PETS HAPPY <br> ALL TIME</h1>
+
+      <p class="about-text">
+        Our PET Management System provides comprehensive pet care solutions,
+        including grooming, training, adoption, veterinary services, and
+        premium pet products. We ensure pet lovers receive top-quality care,
+        support, and convenience in managing their pets.
+      </p>
+
+      <div class="mission-box">
+
+  <div class="mission-header">
+    <span class="tab active" onclick="showTab('mission')">OUR MISSION</span>
+    <span class="tab" onclick="showTab('vision')">OUR VISION</span>
+  </div>
+
+  <p id="mission" class="tab-content active">
+    Our mission is to provide a seamless pet care experience by offering
+    grooming, training, adoption, veterinary services, and premium pet
+    products. We strive to enhance pet well-being through innovation,
+    convenience, and compassionate support.
+  </p>
+
+  <p id="vision" class="tab-content">
+   Our vision is to become the leading pet care platform, transforming how pet owners manage their pets' 
+   needs. We aim to create a world where every pet receives the best care, love, 
+   and support through innovative services, advanced technology, and a compassionate community, 
+   ensuring a happier and healthier life for pets and their owners.
+  </p>
+
+</div>
+  </div>
+
+</section>
+<section>
+<h2 class="section-title">Pet Available for Adoption Nearby</h2>
+
+<div class="dog-row">
+
+  <!-- DOG CARD -->
+  <div class="pet-card">
+    <div class="img-wrap">
+      <a href="cat1.html"><img src="cat1.jpg"></a>
+      <span class="heart">♡</span>
+    </div>
+    <div class="pet-name">Pou</div>
+  </div>
+
+  <div class="pet-card">
+    <div class="img-wrap">
+      <a href="dog6.html"><img src="dog6a.jpg"></a>
+      <span class="heart">♡</span>
+    </div>
+    <div class="pet-name">Maye</div>
+  </div>
+
+  <div class="pet-card">
+    <div class="img-wrap">
+      <a href="bird1.html"><img src="parrot.jpg"></a>
+      <span class="heart">♡</span>
+    </div>
+    <div class="pet-name">Rio</div>
+  </div>
+
+  <div class="pet-card">
+    <div class="img-wrap">
+      <a href="fish1.html"><img src="guppyo.jpg"></a>
+      <span class="heart">♡</span>
+    </div>
+    <div class="pet-name">Flash</div>
+  </div>
+
+  <!-- PURPLE SIDE CARD -->
+ <div class="more-card">
+    <div class="paw"><img src="paws(1).png" alt="paws" width="50" height="50"></div>
+    <p>More pets available</p>
+   <button onclick="openModal()">MEET THEM</button>
+  </div>
+</div>
+</section>
+<!-- MODAL START -->
+<div id="petModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal()">&times;</span>
+    <h2>Choose Your Pet <img src="paws.png" alt="paws" width="32" height="32"></h2>
+
+    <div class="pet-options">
+      <div class="pet-option" onclick="selectPet('dog')"><img src="dog(4).png" class="category-img" alt="Dog"><p>Dog</p></div>
+      <div class="pet-option" onclick="selectPet('cat')"><img src="happy.png" class="category-img" alt="Cat"><p>Cat</p></div>
+      <div class="pet-option" onclick="selectPet('fish')">  <img src="fish(1).png" class="category-img" alt="Fish"><p>Fish</p></div>
+      <div class="pet-option" onclick="selectPet('bird')"> <img src="dove.png" class="category-img" alt="Bird"><p>Bird</p></div>
+    </div>
+  </div>
+</div>
+<section class="info-section"></section>
+
+<!-- INFO SECTION -->
+<section class="info-section">
+ <div class="about-container">
+    <!-- Right Content -->
+    <div class="about-content">
+      <p class="about-title">GUIDE</p>
+      <h1>COMPLETE PET CARE GUIDE</h1>
+    </div>
+ <div class="info-card">
+  <h3>✔ Adoption Checklist</h3>
+  <p>Everything you need before adopting a pet.</p>
+  
+  <a href="adoptiochecklist.html" class="read-btn">Read More →</a>
+</div>
+ <div class="info-card">
+  <h3>🐕 Pet Care Tips</h3>
+  <p>Learn how to care for your new friend.</p>
+  <a href="caretips.html" class="read-btn">Read More →</a>
+</div>
+
+<div class="info-card">
+  <h3>📋 Adoption Facts</h3>
+  <p>Important facts about pet adoption.</p>
+  <a href="adoptionfacts.html" class="read-btn">Read More →</a>
+</div>
+</section>
+
+
+<!-- ===== NEW PET FOOD SLIDER SECTION START ===== -->
+
+
+
+<section class="food-slider-section">
+  <h2 class="section-title">Best Pet Foods</h2>
+
+  <div class="swiper foodSwiper">
+    <div class="swiper-wrapper">
+
+      <div class="swiper-slide">
+        <div class="food-card">
+          <img src="catfood7.jpg" alt="Food 1">
+          <h4>Quality Pet Food</h4>
+          <p class="price">৳1250</p>
+        </div>
+      </div>
+
+      <div class="swiper-slide">
+        <div class="food-card">
+          <img src="dogfood2.jpg" alt="Food 2">
+          <h4>Quality Pet Food</h4>
+          <p class="price">৳1550</p>
+        </div>
+      </div>
+
+      <div class="swiper-slide">
+        <div class="food-card">
+          <img src="catfood5.jpg" alt="Food 3">
+          <h4>Quality Pet Food</h4>
+          <p class="price">৳1300</p>
+        </div>
+      </div>
+
+      <div class="swiper-slide">
+        <div class="food-card">
+          <img src="fishfood5.png" alt="Food 4">
+          <h4>Quality Pet Food</h4>
+          <p class="price">৳950</p>
+        </div>
+      </div>
+  <div class="swiper-slide">
+        <div class="food-card">
+          <img src="birdfood5.png" alt="Food 4">
+          <h4>Quality Pet Food</h4>
+          <p class="price">৳950</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- arrows -->
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+  </div>
+</section>
+<!-- ===== NEW PET FOOD SLIDER SECTION END ===== -->
+<section class="blog-container">
+    <div class="header">
+        <p class="subtitle">LATEST BLOG</p>
+        <h2>LATEST ARTICLES FROM<br>OUR BLOG POST</h2>
+    </div>
+
+    <div class="blog-post">
+        <div class="blog-image">
+            <img src="bog2.jpg" alt="Dog and Kitten">
+        </div>
+        <div class="blog-content">
+            <div class="meta">
+                <span>🔖 Pet Care</span>
+                <span>📅 01 Mar, 2026</span>
+            </div>
+            <h3>ESSENTIAL TIPS FOR KEEPING YOUR PET HEALTHY</h3>
+            <p>Discover expert advice on nutrition, exercise, and regular check-ups to ensure your pet stays happy and healthy.</p>
+            <a href="pet-care.html" class="read-more">READ MORE →</a>
+        </div>
+    </div>
+
+    <div class="blog-post">
+        <div class="blog-image">
+            <img src="bog1.jpg" alt="Cat in cage">
+        </div>
+        <div class="blog-content">
+            <div class="meta">
+                <span>🔖 Pet Adoption</span>
+                <span>📅 15 Feb, 2026</span>
+            </div>
+            <h3>WHY ADOPTING A PET CAN CHANGE YOUR LIFE</h3>
+            <p>Learn about the benefits of pet adoption and how it positively impacts both pets and their new owners.</p>
+            <a href="adoption-blog.html" class="read-more">READ MORE →</a>
+        </div>
+    </div>
+</section>
+<!-- FOOTER -->
+<!-- ADVANCED AI-STYLE FOOTER -->
+<footer class="main-footer">
+  <div class="footer-container">
+    <div class="footer-col">
+      <h2 class="logo">PawCare <img src="paws(1).png" alt="paws" width="32" height="32"></h2>
+      <p>Your trusted platform for pet adoption & care tips.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>QUICK LINKS</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="accessories.html">Pet Accessories</a></li>
+        <li><a href="medicare.html">Pet services</a></li>
+        <li><a href="contact (1).html">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>ABOUT PETS</h4>
+      <ul>
+        <li><a href="dog-page.html">Dog Adoption</a></li>
+        <li><a href="cat-page.html">Cat Adoption</a></li>
+        <li><a href="bird-page.html">Bird Adoption</a></li>
+        <li><a href="fish-page.html">Fish Adoption</a></li>
+      </ul>
+    </div>
+   <div class="footer-col">
+      <h4>FOR PET ADPTION</LInk></h4>
+      <ul>
+        <li><a href="adoptiochecklist.html"> Adoption Checklist</a></li>
+        <li><a href="caretips.html">Pet Care Tips</a></li>
+        <li><a href="adoptionfacts.html">Adoption Facts</a></li>
+        <li><a href="adoptpage.html">Adoption page</a></li>
+      </ul>
+    </div>
+     <div class="footer-col">
+      <h4>NEWSLETTER</h4>
+      <p>Subscribe to get the latest pet care tips & adoption news:</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>©2026 PawCare.com | All rights reserved</p>
+    <div class="socials">
+      <a href="https://facebook.com/PawCare" target="_blank">
+      <img src="facebook.png" alt="Facebook" width="16" height="16">
+    </a>
+    <a href="https://twitter.com/PawCare" target="_blank">
+      <img src="twitter.png" alt="Twitter" width="16" height="16">
+    </a>
+    <a href="https://instagram.com/PawCare" target="_blank">
+      <img src="instagram(1).png" alt="Instagram" width="16" height="16">
+    </a>
+    <a href="https://youtube.com/PawCare" target="_blank">
+      <img src="youtube.png" alt="YouTube" width="16" height="16">
+    </a>
+
+  </div>
+
+</footer>
+<script>
+const cards = document.querySelectorAll('.category-card');
+
+window.addEventListener('scroll', ()=>{
+  cards.forEach(card=>{
+    const top = card.getBoundingClientRect().top;
+    if(top < window.innerHeight - 80){
+      card.classList.add('show');
+    }
+  });
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
+
+<script>
+var swiper = new Swiper(".foodSwiper", {
+  slidesPerView: 3,
+  spaceBetween: 30,
+  loop: true,
+  speed: 500,   // sliding smoothness
+
+  autoplay: {
+    delay: 1200,   // 2.5 second পর slide change
+    disableOnInteraction: false,
+    pauseOnMouseEnter: true,
+  },
+
+  navigation: {
+    nextEl: ".swiper-button-next",
+    prevEl: ".swiper-button-prev",
+  },
+
+  breakpoints: {
+    0: { slidesPerView: 1 },
+    768: { slidesPerView: 2 },
+    1024: { slidesPerView: 3 }
+  }
+});
+</script>
+<script>
+function showTab(tabId) {
+  // hide all contents
+  document.querySelectorAll('.tab-content').forEach(el => {
+    el.classList.remove('active');
+  });
+
+  // remove active from all tabs
+  document.querySelectorAll('.tab').forEach(el => {
+    el.classList.remove('active');
+  });
+
+  // show selected content
+  document.getElementById(tabId).classList.add('active');
+
+  // active tab highlight
+  event.target.classList.add('active');
+}
+/* ===== MODAL FUNCTIONS ===== */
+function openModal() {
+  document.getElementById("petModal").style.display = "block";
+}
+
+function closeModal() {
+  document.getElementById("petModal").style.display = "none";
+}
+
+function selectPet(type) {
+  if(type === 'dog') window.location.href = "dog-page.html";
+  if(type === 'cat') window.location.href = "cat-page.html";
+  if(type === 'fish') window.location.href = "fish-page.html";
+  if(type === 'bird') window.location.href = "bird-page.html";
+}
+
+/* click outside = close */
+window.onclick = function(e) {
+  let modal = document.getElementById("petModal");
+  if (e.target == modal) {
+    modal.style.display = "none";
+  }
+}
+</script>
+</body>
+</html>

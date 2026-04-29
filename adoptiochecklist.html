@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pet Adoption Checklist</title>
+  <style>
+    /* ---------- Reset ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Arial', sans-serif;
+    }
+
+    body {
+      background-color: #f8f4f0;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 30px 40px;
+      background-color: #fff;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+         margin-bottom: 20px; color: #4A2C2A;
+    }
+
+    h1, h3 {
+      color: #6B3F2A;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+   
+
+    ul {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+      padding-left: 1.5em;
+      position: relative;
+    }
+
+    li::before {
+    
+      position: absolute;
+      left: 0;
+      color: #E8A838;
+      font-weight: bold;
+    }
+
+    .section {
+      margin-bottom: 30px;
+    }
+
+    .sublist {
+      padding-left: 20px;
+    }
+
+    .sublist li::before {
+      content: "•";
+      color: #C68642;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #F5C842;
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+      margin-top: 10px;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #E8A838;
+    }
+
+    @media(max-width: 600px){
+      .container {
+        padding: 20px;
+      }
+    }
+  </style>
+   <link rel="stylesheet" href="style.css">
+   <link rel="stylesheet" href="dogcatpage.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="logo">PawCare <img src="paws.png" width="32"></div>
+  <nav class="nav-menu">   
+    <a href="index.html">Home</a>
+    <div class="dropdown">
+  <a href="#" class="dropbtn">Find a Pet ▾</a>
+  
+  <div class="dropdown-content">
+    <a href="dog-page.html">Dog</a>
+    <a href="cat-page.html">Cat</a>
+    <a href="bird-page.html">Bird</a>
+    <a href="fish-page.html">Fish</a>
+  </div>
+</div>
+    <a href="accessories.html">Pet Accessories</a>
+    <a href="medicare.html">Pet Medicare</a>
+    <a href="about.html">About</a>
+    <a href="contact (1).html">Contact</a>
+  </nav>
+</header>
+  <div class="container">
+    <h1>Pet Adoption Checklist</h1>
+
+    <h2>Dog Adoption</h2>
+    <p>Congratulations on adopting a pet! You are embarking on a wonderful and rewarding relationship. Because adopting a new pet comes with a lot of change for both pet and pet parent, we've compiled a checklist to help make the transition as smooth as possible.</p>
+
+    <div class="section">
+      <h3>Questions for All Adopters</h3>
+      <ul>
+        <li>Do you have any other pets and how will they react to a new pet?</li>
+        <li>Is your current residence suited to the pet you're considering?</li>
+        <li>How will your social life or work obligations affect your ability to care for a pet?</li>
+        <li>Do you have a plan for your new pet during vacations and/or work travel?</li>
+        <li>How do the people you live with feel about having a pet in the house?</li>
+        <li>Are you (or your spouse, partner or roommate) intolerant of hair, dirt, or allergies?</li>
+        <li>Do you or your household/family members have health issues affected by a pet?</li>
+        <li>What breed or species of animal is the best fit for your lifestyle?</li>
+        <li>Is there tension in the home that could affect the pet?</li>
+        <li>Is there an adult responsible for the pet's care?</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h3>Other Considerations</h3>
+      <ul>
+        <li>What do you expect your pet to contribute to your life?</li>
+        <li>Do you have time and patience for a young animal’s training and behavior?</li>
+        <li>Have you considered whether a younger or older animal is a better match?</li>
+        <li>Can you handle pets with behavioral issues?</li>
+        <li>Do you need a pet reliable with children or travel-friendly?</li>
+        <li>Do you want a clingy or independent pet?</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h3>Size Considerations (Dogs)</h3>
+      <ul>
+        <li>What size dog can your home accommodate?</li>
+        <li>Will there be enough room if the dog grows bigger than expected?</li>
+        <li>What size pet suits other people in your home?</li>
+        <li>Do you have another pet to consider when choosing size?</li>
+        <li>How big a pet can you travel with comfortably?</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h3>Pet Costs</h3>
+      <ul>
+        <li>Adoption fee and spay/neuter costs.</li>
+        <li>Mandatory expenses:
+          <ul class="sublist">
+            <li>Food</li>
+            <li>Routine veterinary care</li>
+            <li>Licensing</li>
+            <li>Collars, leashes, ID tags</li>
+            <li>Kitty litter and box</li>
+            <li>Basic grooming supplies</li>
+          </ul>
+        </li>
+        <li>Recommended expenses:
+          <ul class="sublist">
+            <li>Permanent ID (microchip/tattoo)</li>
+            <li>Training classes</li>
+            <li>Additional grooming or professional grooming</li>
+            <li>Spare collar or leash</li>
+            <li>Bed and toys</li>
+            <li>Crate or carrier</li>
+          </ul>
+        </li>
+        <li>Unexpected costs: accidents, illness, emergencies.</li>
+        <li>Special needs pets may require professional support.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h3>Time Considerations</h3>
+      <ul>
+        <li>Feed pets 2–3 times a day; puppies more often.</li>
+        <li>Spend at least 1 hour per day on training, exercise, grooming, or play.</li>
+        <li>High-energy pets need more exercise and interactive toys.</li>
+        <li>Long-haired pets need ~20 min/day grooming.</li>
+        <li>Special medical needs may require extra attention.</li>
+        <li>Early bonding time is important for newly adopted pets.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h3>Shopping Checklist</h3>
+      <p>Wait to buy supplies until you've selected your pet, considering size, food, and needs.</p>
+
+      <h4>Necessary Items for Dogs:</h4>
+      <ul>
+        <li>Food and water bowls</li>
+        <li>Food (canned and/or dry)</li>
+        <li>Collar, leash, ID tag</li>
+        <li>Carrier or crate</li>
+        <li>Dog bed</li>
+        <li>Grooming items (shampoo, brush, nail clippers)</li>
+        <li>Paper towels, sponge, non-toxic cleanser</li>
+        <li>Odor neutralizer, poop bags, house-training pads</li>
+        <li>Toys and treats</li>
+        <li>First-aid supplies</li>
+        <li>Baby gates</li>
+      </ul>
+
+      <h4>Necessary Items for Cats:</h4>
+      <ul>
+        <li>Food and water bowls</li>
+        <li>Food (canned and/or dry)</li>
+        <li>Litter box, scooper, kitty litter</li>
+        <li>Collar and ID tag</li>
+        <li>Carrier</li>
+        <li>Nail clippers, toothbrush, brush/comb</li>
+        <li>Paper towels, sponge, non-toxic cleanser</li>
+        <li>Odor neutralizer</li>
+        <li>Toys</li>
+        <li>First-aid supplies</li>
+      </ul>
+    </div>
+  </div>
+<section class="more-dogs">
+
+<h2 class="section-title">Pet Available for Adoption Nearby</h2>
+
+<div class="dog-row">
+
+  <!-- DOG CARD -->
+  <div class="pet-card">
+    <div class="img-wrap">
+      <a href="cat1.html"><img src="cat1.jpg"></a>
+      <span class="heart">♡</span>
+    </div>
+    <div class="pet-name">Pou</div>
+  </div>
+
+  <div class="pet-card">
+    <div class="img-wrap">
+      <a href="dog6.html"><img src="dog6a.jpg"></a>
+      <span class="heart">♡</span>
+    </div>
+    <div class="pet-name">Maye</div>
+  </div>
+
+  <div class="pet-card">
+    <div class="img-wrap">
+      <a href="bird1.html"><img src="parrot.jpg"></a>
+      <span class="heart">♡</span>
+    </div>
+    <div class="pet-name">Rio</div>
+  </div>
+
+  <div class="pet-card">
+    <div class="img-wrap">
+      <a href="fish1.html"><img src="guppyo.jpg"></a>
+      <span class="heart">♡</span>
+    </div>
+    <div class="pet-name">Flash</div>
+  </div>
+
+  <!-- PURPLE SIDE CARD -->
+ <div class="more-card">
+    <div class="paw"><img src="paws(1).png" alt="paws" width="50" height="50"></div>
+    <p>More pets available</p>
+   <button onclick="openModal()">MEET THEM</button>
+  </div>
+</div>
+</section>
+<!-- MODAL START -->
+<div id="petModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal()">&times;</span>
+    <h2>Choose Your Pet <img src="paws.png" alt="paws" width="32" height="32"></h2>
+
+    <div class="pet-options">
+      <div class="pet-option" onclick="selectPet('dog')"><img src="dog(4).png" class="category-img" alt="Dog"><p>Dog</p></div>
+      <div class="pet-option" onclick="selectPet('cat')"><img src="happy.png" class="category-img" alt="Cat"><p>Cat</p></div>
+      <div class="pet-option" onclick="selectPet('fish')">  <img src="fish(1).png" class="category-img" alt="Fish"><p>Fish</p></div>
+      <div class="pet-option" onclick="selectPet('bird')"> <img src="dove.png" class="category-img" alt="Bird"><p>Bird</p></div>
+    </div>
+  </div>
+</div>
+<!-- MODAL END -->
+  <!-- FOOTER -->
+<!-- ADVANCED AI-STYLE FOOTER -->
+<footer class="main-footer">
+  <div class="footer-container">
+    <div class="footer-col">
+      <h2 class="logo">PawCare <img src="paws(1).png" alt="paws" width="32" height="32"></h2>
+      <p>Your trusted platform for pet adoption & care tips.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>QUICK LINKS</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="accessories.html">Pet Accessories</a></li>
+        <li><a href="medicare.html">Pet services</a></li>
+        <li><a href="contact (1).html">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>ABOUT PETS</h4>
+      <ul>
+        <li><a href="dog-page.html">Dog Adoption</a></li>
+        <li><a href="cat-page.html">Cat Adoption</a></li>
+        <li><a href="bird-page.html">Bird Adoption</a></li>
+        <li><a href="fish-page.html">Fish Adoption</a></li>
+      </ul>
+    </div>
+   <div class="footer-col">
+      <h4>FOR PET ADPTION</LInk></h4>
+      <ul>
+        <li><a href="adoptiochecklist.html"> Adoption Checklist</a></li>
+        <li><a href="caretips.html">Pet Care Tips</a></li>
+        <li><a href="adoptionfacts.html">Adoption Facts</a></li>
+        <li><a href="adoptpage.html">Adoption page</a></li>
+      </ul>
+    </div>
+     <div class="footer-col">
+      <h4>NEWSLETTER</h4>
+      <p>Subscribe to get the latest pet care tips & adoption news:</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>©2026 PawCare.com | All rights reserved</p>
+    <div class="socials">
+      <a href="https://facebook.com/PawCare" target="_blank">
+      <img src="facebook.png" alt="Facebook" width="16" height="16">
+    </a>
+    <a href="https://twitter.com/PawCare" target="_blank">
+      <img src="twitter.png" alt="Twitter" width="16" height="16">
+    </a>
+    <a href="https://instagram.com/PawCare" target="_blank">
+      <img src="instagram(1).png" alt="Instagram" width="16" height="16">
+    </a>
+    <a href="https://youtube.com/PawCare" target="_blank">
+      <img src="youtube.png" alt="YouTube" width="16" height="16">
+    </a>
+
+  </div>
+
+</footer>
+<script>
+/* ===== MODAL FUNCTIONS ===== */
+function openModal() {
+  document.getElementById("petModal").style.display = "block";
+}
+
+function closeModal() {
+  document.getElementById("petModal").style.display = "none";
+}
+
+function selectPet(type) {
+  if(type === 'dog') window.location.href = "dog-page.html";
+  if(type === 'cat') window.location.href = "cat-page.html";
+  if(type === 'fish') window.location.href = "fish-page.html";
+  if(type === 'bird') window.location.href = "bird-page.html";
+}
+
+/* click outside = close */
+window.onclick = function(e) {
+  let modal = document.getElementById("petModal");
+  if (e.target == modal) {
+    modal.style.display = "none";
+  }
+}
+</script>
+
+<script>
+/* ===== DYNAMIC ANIMAL CHECKLIST ===== */
+(function() {
+  const params = new URLSearchParams(window.location.search);
+  const animal = (params.get("animal") || "dog").toLowerCase();
+
+  const data = {
+    dog: {
+      emoji: "🐶",
+      title: "Dog Adoption Checklist",
+      heading: "Dog Adoption",
+      color: "#6B3F2A",
+      shoppingTitle: "Necessary Items for Dogs:",
+      shoppingItems: ["Food and water bowls","Food (canned and/or dry)","Collar, leash, ID tag","Carrier or crate","Dog bed","Grooming items (shampoo, brush, nail clippers)","Paper towels, sponge, non-toxic cleanser","Odor neutralizer, poop bags, house-training pads","Toys and treats","First-aid supplies","Baby gates"],
+      extraSection: { title: "Size Considerations (Dogs)", items: ["What size dog can your home accommodate?","Will there be enough room if the dog grows bigger than expected?","What size pet suits other people in your home?","Do you have another pet to consider when choosing size?","How big a pet can you travel with comfortably?"] }
+    },
+    cat: {
+      emoji: "🐱",
+      title: "Cat Adoption Checklist",
+      heading: "Cat Adoption",
+      color: "#2A4A6B",
+      shoppingTitle: "Necessary Items for Cats:",
+      shoppingItems: ["Food and water bowls","Food (canned and/or dry)","Litter box, scooper, kitty litter","Collar and ID tag","Carrier","Nail clippers, toothbrush, brush/comb","Paper towels, sponge, non-toxic cleanser","Odor neutralizer","Toys and first-aid supplies"],
+      extraSection: { title: "Indoor vs Outdoor Considerations", items: ["Will your cat be indoor-only or have outdoor access?","Is your home safe and escape-proof for a curious cat?","Do you have a safe outdoor space or plan for enrichment indoors?"] }
+    },
+    bird: {
+      emoji: "🐦",
+      title: "Bird Adoption Checklist",
+      heading: "Bird Adoption",
+      color: "#2A6B3F",
+      shoppingTitle: "Necessary Items for Birds:",
+      shoppingItems: ["Appropriately sized cage","Perches of various sizes and textures","Food and water dishes","Bird-safe toys","Nutritious pellets and fresh food","Cage liners or substrate","Cuttlebone or mineral block","Bird carrier for vet visits"],
+      extraSection: { title: "Species Considerations", items: ["Have you researched the lifespan of your chosen species?","Do you have time for daily social interaction and play?","Can you handle the noise level of your chosen bird?","Is your home free of fumes (cooking sprays, scented candles) that harm birds?"] }
+    },
+    fish: {
+      emoji: "🐟",
+      title: "Fish Adoption Checklist",
+      heading: "Fish Adoption",
+      color: "#2A556B",
+      shoppingTitle: "Necessary Items for Fish:",
+      shoppingItems: ["Appropriately sized aquarium or bowl","Filter and heater (if tropical)","Water conditioner and testing kit","Aquarium gravel or substrate","Live or artificial plants and decor","Fish net","Fish food appropriate to species","Thermometer"],
+      extraSection: { title: "Tank Setup Considerations", items: ["Have you cycled your tank before adding fish?","Are all fish species compatible with each other?","Do you know the water temperature and pH requirements?","Do you have a plan for regular water changes?"] }
+    }
+  };
+
+  const d = data[animal] || data.dog;
+
+  // Update page title and headings
+  document.title = d.title;
+  const h1 = document.querySelector("h1");
+  if (h1) h1.textContent = d.emoji + " " + d.title;
+  const h2 = document.querySelector("h2");
+  if (h2) h2.textContent = d.heading;
+
+  // Update color theme
+  document.querySelectorAll("h1, h3").forEach(el => el.style.color = d.color);
+
+  // Update shopping checklist heading + list
+  document.querySelectorAll("h4").forEach(h => {
+    if (h.textContent.includes("Necessary Items")) {
+      h.textContent = d.shoppingTitle;
+      const ul = h.nextElementSibling;
+      if (ul && ul.tagName === "UL") {
+        ul.innerHTML = d.shoppingItems.map(i => "<li>" + i + "</li>").join("");
+      }
+    }
+  });
+
+  // Update the 3rd section (size/extra considerations)
+  const sections = document.querySelectorAll(".section");
+  if (sections[2] && d.extraSection) {
+    const h3 = sections[2].querySelector("h3");
+    const ul = sections[2].querySelector("ul");
+    if (h3) h3.textContent = d.extraSection.title;
+    if (ul) ul.innerHTML = d.extraSection.items.map(i => "<li>" + i + "</li>").join("");
+  }
+
+  // Add top banner
+  const navbar = document.querySelector("header.navbar");
+  const banner = document.createElement("div");
+  banner.style.cssText = "background:" + d.color + ";color:#fff;text-align:center;padding:14px;font-size:1.1em;font-weight:bold;letter-spacing:0.5px;";
+  banner.textContent = d.emoji + "  Checklist for: " + d.heading;
+  if (navbar) {
+    navbar.parentNode.insertBefore(banner, navbar.nextSibling);
+  } else {
+    document.body.insertBefore(banner, document.body.firstChild);
+  }
+})();
+</script>
+
+</body>
+</html>

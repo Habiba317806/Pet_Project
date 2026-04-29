@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PawCare | Dogs</title>
+  <link rel="stylesheet" href="style.css">
+ 
+  <script src="pet-filter.js" defer></script>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="logo">PawCare 🐾</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="adopt.html">Find a Pet</a>
+    <a href="food.html">Pet Food</a>
+    <a href="medicare.html">Pet Medicare</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero-home">
+  <div class="hero-content">
+    <h1>Find Your New Dog Friend</h1>
+    <p>Browse dogs from trusted shelters and rescues</p>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<div class="main-content" style="display:flex; gap:20px; padding:20px;">
+
+  <!-- PET FILTER SIDEBAR -->
+  <aside class="filter-sidebar" id="filter-sidebar">
+    <h3 id="filter-title">Filter Dogs</h3>
+    <form id="pet-filter-form">
+      <label for="breed" id="breed-label">🐶 Breed:</label>
+      <select id="breed" name="breed"><option value="">Any</option></select>
+
+      <label for="age">🎂 Age:</label>
+      <select id="age" name="age">
+        <option value="">Any</option>
+        <option value="puppy/kitten">Young</option>
+        <option value="adult">Adult</option>
+        <option value="senior">Senior</option>
+      </select>
+
+      <label for="size">📏 Size:</label>
+      <select id="size" name="size">
+        <option value="">Any</option>
+        <option value="small">Small</option>
+        <option value="medium">Medium</option>
+        <option value="large">Large</option>
+      </select>
+
+      <label for="gender">⚥ Gender:</label>
+      <select id="gender" name="gender">
+        <option value="">Any</option>
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+      </select>
+
+      <label for="good-with">🤝 Good With:</label>
+      <select id="good-with" name="goodWith">
+        <option value="">Any</option>
+        <option value="children">Children</option>
+        <option value="other-pets">Other Pets</option>
+      </select>
+
+      <label for="coat" id="coat-label">🧥 Coat Length:</label>
+      <select id="coat" name="coat">
+        <option value="">Any</option>
+        <option value="short">Short</option>
+        <option value="medium">Medium</option>
+        <option value="long">Long</option>
+      </select>
+
+      <label for="color">🎨 Color:</label>
+      <select id="color" name="color">
+        <option value="">Any</option>
+        <option value="black">Black</option>
+        <option value="white">White</option>
+        <option value="brown">Brown</option>
+        <option value="golden">Golden</option>
+      </select>
+
+      <label for="shelter">🏠 Shelter / Rescue:</label>
+      <select id="shelter" name="shelter">
+        <option value="">Any</option>
+        <option value="shelter1">Happy Paws Shelter</option>
+        <option value="rescue1">Safe Haven Rescue</option>
+      </select>
+
+      <button type="submit" class="search-btn">🔍 Add the Pet Me Search</button>
+    </form>
+  </aside>
+
+  <!-- PET CARDS SECTION -->
+  <section class="category-section" style="flex:1; display:flex; flex-wrap:wrap; gap:20px;">
+    <!-- Here you can put dog cards -->
+    <div class="category-card">
+      <img src="dog1.png" alt="Dog 1">
+      <h3>Labrador</h3>
+    </div>
+    <div class="category-card">
+      <img src="dog2.png" alt="Dog 2">
+      <h3>Beagle</h3>
+    </div>
+    <!-- Add more dog cards here -->
+  </section>
+
+</div>
+
+<footer class="main-footer">
+  <!-- Same footer as index.html -->
+</footer>
+
+<script>
+  // Load dogs filters automatically when this page opens
+  loadPetFilters("cat");
+</script>
+
+</body>
+</html>

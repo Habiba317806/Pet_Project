@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PawCare | Checkout</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --orange: #630303CF;
+      --orange-light: #630303;
+      --orange-pale: #fff4ee;
+      --dark: #1a1a2e;
+      --mid: #444;
+      --light: #f7f7f7;
+      --border: #e8e8e8;
+      --success: #2ecc71;
+      --white: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #faf8f6;
+      color: var(--dark);
+      min-height: 100vh;
+    }
+
+    /* ===== TOP BAR ===== */
+    .checkout-topbar {
+      background: var(--white);
+      border-bottom: 2px solid var(--border);
+      padding: 16px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .topbar-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--orange);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .back-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--mid);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      transition: all 0.2s;
+    }
+    .back-btn:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+      background: var(--orange-pale);
+    }
+
+    /* ===== STEPS ===== */
+    .steps-bar {
+      background: var(--white);
+      padding: 20px 40px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      gap: 0;
+    }
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #bbb;
+    }
+    .step.active { color: var(--orange); }
+    .step.done { color: var(--success); }
+    .step-num {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      background: #eee;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    .step.active .step-num { background: var(--orange); color: #fff; }
+    .step.done .step-num { background: var(--success); color: #fff; }
+    .step-line {
+      width: 60px; height: 2px;
+      background: #eee;
+      margin: 0 8px;
+    }
+    .step-line.done { background: var(--success); }
+
+    /* ===== MAIN LAYOUT ===== */
+    .checkout-main {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 30px;
+      align-items: start;
+    }
+
+    /* ===== SECTION CARD ===== */
+    .section-card {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 30px;
+      border: 1.5px solid var(--border);
+      margin-bottom: 24px;
+      animation: fadeUp 0.4s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .section-card:nth-child(2) { animation-delay: 0.08s; }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--orange-pale);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title span {
+      background: var(--orange);
+      color: #fff;
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* ===== FORM ===== */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .form-row.single { grid-template-columns: 1fr; }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--mid);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--dark);
+      background: #fafafa;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(232,93,4,0.1);
+      background: #fff;
+    }
+    .form-group input.error { border-color: brown; }
+    .error-msg {
+      font-size: 0.75rem;
+      color: #e74c3c;
+      display: none;
+    }
+    .error-msg.show { display: block; }
+
+    /* ===== DELIVERY OPTIONS ===== */
+    .delivery-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .delivery-option {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+      background: #fafafa;
+    }
+    .delivery-option:hover {
+      border-color: var(--orange-light);
+      background: var(--orange-pale);
+    }
+    .delivery-option.selected {
+      border-color: var(--orange);
+      background: var(--orange-pale);
+      box-shadow: 0 0 0 3px rgba(232,93,4,0.12);
+    }
+    .delivery-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0; height: 0;
+    }
+    .delivery-icon { font-size: 1.8rem; margin-bottom: 8px; }
+    .delivery-label {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+    .delivery-desc {
+      font-size: 0.78rem;
+      color: #888;
+      margin-bottom: 6px;
+    }
+    .delivery-price {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--orange);
+    }
+    .delivery-check {
+      position: absolute;
+      top: 12px; right: 12px;
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      background: #fff;
+      transition: all 0.2s;
+    }
+    .delivery-option.selected .delivery-check {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #fff;
+    }
+    .delivery-check::after {
+      content: '✓';
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: transparent;
+    }
+    .delivery-option.selected .delivery-check::after { color: #fff; }
+
+    /* ===== ORDER SUMMARY (RIGHT PANEL) ===== */
+    .summary-card {
+      background: var(--white);
+      border-radius: 18px;
+      border: 1.5px solid var(--border);
+      overflow: hidden;
+      position: sticky;
+      top: 90px;
+      animation: fadeUp 0.4s 0.15s ease both;
+    }
+    .summary-header {
+      background: linear-gradient(135deg, var(--orange-light), var(--orange));
+      padding: 20px 24px;
+      color: #fff;
+    }
+    .summary-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .summary-header p { font-size: 0.82rem; opacity: 0.85; }
+
+    .summary-body { padding: 20px 24px; }
+
+    .order-items-list {
+      max-height: 280px;
+      overflow-y: auto;
+      margin-bottom: 18px;
+    }
+    .order-items-list::-webkit-scrollbar { width: 4px; }
+    .order-items-list::-webkit-scrollbar-thumb { background: #ddd; border-radius: 10px; }
+
+    .order-item {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .order-item:last-child { border-bottom: none; }
+    .order-item-img {
+      width: 52px; height: 52px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #f5f5f5;
+      flex-shrink: 0;
+    }
+    .order-item-info { flex: 1; min-width: 0; }
+    .order-item-name {
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .order-item-qty {
+      font-size: 0.78rem;
+      color: #999;
+      margin-top: 2px;
+    }
+    .order-item-price {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--orange);
+      flex-shrink: 0;
+    }
+
+    .empty-cart-msg {
+      text-align: center;
+      padding: 30px 0;
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+
+    /* ===== BILL BREAKDOWN ===== */
+    .bill-breakdown {
+      border-top: 2px dashed var(--border);
+      padding-top: 16px;
+    }
+    .bill-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      font-size: 0.9rem;
+      color: var(--mid);
+    }
+    .bill-row.delivery { color: #555; }
+    .bill-row.total {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--dark);
+      border-top: 2px solid var(--border);
+      margin-top: 10px;
+      padding-top: 12px;
+    }
+    .bill-row.total .amount { color: var(--orange); font-size: 1.3rem; }
+    .delivery-badge {
+      background: var(--orange-pale);
+      color: var(--orange);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    /* ===== PLACE ORDER BTN ===== */
+    .place-order-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--orange-light), var(--orange));
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      margin-top: 20px;
+      transition: transform 0.15s, box-shadow 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .place-order-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(232,93,4,0.4);
+    }
+    .place-order-btn:active { transform: translateY(0); }
+    .place-order-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.15);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s;
+    }
+    .place-order-btn:active::after { transform: scaleX(1); }
+
+    .secure-note {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #aaa;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    /* ===== SUCCESS OVERLAY ===== */
+    #success-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+    }
+    #success-overlay.active { display: flex; }
+    .success-box {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 50px 40px;
+      max-width: 480px;
+      width: 90%;
+      text-align: center;
+      animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.7); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    .success-icon {
+      width: 80px; height: 80px;
+      background: linear-gradient(135deg, #2ecc71, #27ae60);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 2.2rem;
+      box-shadow: 0 8px 24px rgba(46,204,113,0.35);
+      animation: bounceIn 0.6s 0.2s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    @keyframes bounceIn {
+      from { transform: scale(0); }
+      to   { transform: scale(1); }
+    }
+    .success-box h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+    .success-box p {
+      color: #777;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      line-height: 1.6;
+    }
+    .order-id-chip {
+      background: var(--orange-pale);
+      color: var(--orange);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 8px 18px;
+      border-radius: 30px;
+      display: inline-block;
+      margin: 12px 0 24px;
+      border: 1.5px dashed var(--orange);
+    }
+    .success-details {
+      background: #f9f9f9;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: left;
+      margin-bottom: 24px;
+      font-size: 0.88rem;
+      color: var(--mid);
+      line-height: 2;
+    }
+    .success-details strong { color: var(--dark); }
+    .continue-btn {
+      display: inline-block;
+      padding: 13px 32px;
+      background: linear-gradient(135deg, var(--orange-light), var(--orange));
+      color: #fff;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+    .continue-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(232,93,4,0.4);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .checkout-main {
+        grid-template-columns: 1fr;
+      }
+      .summary-card { position: static; }
+      .form-row { grid-template-columns: 1fr; }
+      .delivery-options { grid-template-columns: 1fr; }
+      .checkout-topbar { padding: 14px 20px; }
+      .steps-bar { padding: 14px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="checkout-topbar">
+  <a href="accessories.html" class="topbar-logo">PawCare 🐾</a>
+  <a href="accessories.html" class="back-btn">← Back to Shop</a>
+</div>
+
+<!-- STEPS -->
+<div class="steps-bar">
+  <div class="step active">
+    <div class="step-num">1</div>
+    <span>Delivery Info</span>
+  </div>
+  <div class="step-line"></div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <span>Review Order</span>
+  </div>
+  <div class="step-line"></div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <span>Confirmed</span>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="checkout-main">
+
+  <!-- LEFT: FORM -->
+  <div>
+
+    <!-- Customer Info -->
+    <div class="section-card">
+      <div class="section-title">
+        <span>1</span> Customer Information
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="cust-name" placeholder="e.g. Full Name">
+          <span class="error-msg" id="err-name">Please enter your full name</span>
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" id="cust-phone" placeholder="e.g. 01xxxxxxxxx">
+          <span class="error-msg" id="err-phone">Please enter a valid phone number</span>
+        </div>
+      </div>
+      <div class="form-row single">
+        <div class="form-group">
+          <label>Email Address (optional)</label>
+          <input type="email" id="cust-email" placeholder="e.g. xxx@email.com">
+        </div>
+      </div>
+    </div>
+
+    <!-- Delivery Address -->
+    <div class="section-card">
+      <div class="section-title">
+        <span>2</span> Delivery Address
+      </div>
+      <div class="form-row single">
+        <div class="form-group">
+          <label>Street Address *</label>
+          <input type="text" id="cust-address" placeholder="House no, Road no, Area">
+          <span class="error-msg" id="err-address">Please enter your address</span>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>City / District *</label>
+          <input type="text" id="cust-city" placeholder="e.g. City/Dis">
+          <span class="error-msg" id="err-city">Please enter your city</span>
+        </div>
+        <div class="form-group">
+          <label>Postal Code</label>
+          <input type="text" id="cust-postal" placeholder="e.g. xxxx">
+        </div>
+      </div>
+      <div class="form-row single">
+        <div class="form-group">
+          <label>Additional Note (optional)</label>
+          <textarea id="cust-note" rows="2" placeholder="Any special delivery instructions..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delivery Method -->
+    <div class="section-card">
+      <div class="section-title">
+        <span>3</span> Delivery Option
+      </div>
+      <div class="delivery-options">
+
+        <label class="delivery-option selected" id="opt-inside" onclick="selectDelivery('inside', this)">
+          <input type="radio" name="delivery" value="inside" checked>
+          <div class="delivery-check"></div>
+          <div class="delivery-icon">🏙️</div>
+          <div class="delivery-label">Inside Dhaka</div>
+          <div class="delivery-desc">Deliver within Dhaka city in 1–2 days</div>
+          <div class="delivery-price">৳60</div>
+        </label>
+
+        <label class="delivery-option" id="opt-outside" onclick="selectDelivery('outside', this)">
+          <input type="radio" name="delivery" value="outside">
+          <div class="delivery-check"></div>
+          <div class="delivery-icon">🚚</div>
+          <div class="delivery-label">Outside Dhaka</div>
+          <div class="delivery-desc">Deliver anywhere in Bangladesh in 3–5 days</div>
+          <div class="delivery-price">৳180</div>
+        </label>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT: ORDER SUMMARY -->
+  <div>
+    <div class="summary-card">
+      <div class="summary-header">
+        <h3>🛒 Order Summary</h3>
+        <p id="summary-item-count">0 items in your cart</p>
+      </div>
+      <div class="summary-body">
+
+        <div class="order-items-list" id="order-items-list">
+          <div class="empty-cart-msg">No items in cart</div>
+        </div>
+
+        <div class="bill-breakdown">
+          <div class="bill-row">
+            <span>Subtotal</span>
+            <span id="bill-subtotal">৳0</span>
+          </div>
+          <div class="bill-row delivery">
+            <span>Delivery Charge <span class="delivery-badge" id="delivery-zone-badge">Inside Dhaka</span></span>
+            <span id="bill-delivery">৳60</span>
+          </div>
+          <div class="bill-row total">
+            <span>Total</span>
+            <span class="amount" id="bill-total">৳60</span>
+          </div>
+        </div>
+
+        <button class="place-order-btn" onclick="placeOrder()">
+          Place Order 🐾
+        </button>
+        <div class="secure-note">🔒 Safe & Secure Checkout</div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- SUCCESS OVERLAY -->
+<div id="success-overlay">
+  <div class="success-box">
+    <div class="success-icon">✓</div>
+    <h2>Order Placed!</h2>
+    <p>Thank you for shopping at PawCare!</p>
+    <div class="order-id-chip" id="order-id-chip">Order #000000</div>
+    <div class="success-details" id="success-details"></div>
+    <a href="accessories.html" class="continue-btn">Continue Shopping →</a>
+  </div>
+</div>
+
+<script>
+  // ===== LOAD CART =====
+  let cart = JSON.parse(localStorage.getItem('pawcart') || '[]');
+  let deliveryCharge = 60;
+  let deliveryZone = 'inside';
+
+  function renderSummary() {
+    const list = document.getElementById('order-items-list');
+    const countEl = document.getElementById('summary-item-count');
+    const subtotalEl = document.getElementById('bill-subtotal');
+    const totalEl = document.getElementById('bill-total');
+    const deliveryEl = document.getElementById('bill-delivery');
+
+    list.innerHTML = '';
+
+    if (cart.length === 0) {
+      list.innerHTML = '<div class="empty-cart-msg">🐾 No items in cart</div>';
+      subtotalEl.textContent = '৳0';
+      totalEl.textContent = `৳${deliveryCharge}`;
+      countEl.textContent = '0 items in your cart';
+      return;
+    }
+
+    let subtotal = 0;
+    let totalQty = 0;
+
+    cart.forEach(item => {
+      const itemTotal = item.price * item.qty;
+      subtotal += itemTotal;
+      totalQty += item.qty;
+
+      const div = document.createElement('div');
+      div.className = 'order-item';
+      div.innerHTML = `
+        <img src="${item.img}" alt="${item.name}" class="order-item-img" onerror="this.src='paws.png'">
+        <div class="order-item-info">
+          <div class="order-item-name">${item.name}</div>
+          <div class="order-item-qty">Qty: ${item.qty} × ৳${item.price.toLocaleString()}</div>
+        </div>
+        <div class="order-item-price">৳${itemTotal.toLocaleString()}</div>
+      `;
+      list.appendChild(div);
+    });
+
+    subtotalEl.textContent = `৳${subtotal.toLocaleString()}`;
+    deliveryEl.textContent = `৳${deliveryCharge}`;
+    totalEl.textContent = `৳${(subtotal + deliveryCharge).toLocaleString()}`;
+    countEl.textContent = `${totalQty} item${totalQty !== 1 ? 's' : ''} in your cart`;
+  }
+
+  // ===== DELIVERY SELECTION =====
+  function selectDelivery(zone, el) {
+    deliveryZone = zone;
+    deliveryCharge = zone === 'inside' ? 60 : 180;
+
+    document.querySelectorAll('.delivery-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+
+    document.getElementById('delivery-zone-badge').textContent = zone === 'inside' ? 'Inside Dhaka' : 'Outside Dhaka';
+    renderSummary();
+  }
+
+  // ===== VALIDATION =====
+  function validate() {
+    let valid = true;
+
+    const fields = [
+      { id: 'cust-name', errId: 'err-name', check: v => v.trim().length >= 2 },
+      { id: 'cust-phone', errId: 'err-phone', check: v => /^[0-9+\s\-]{9,15}$/.test(v.trim()) },
+      { id: 'cust-address', errId: 'err-address', check: v => v.trim().length >= 5 },
+      { id: 'cust-city', errId: 'err-city', check: v => v.trim().length >= 2 },
+    ];
+
+    fields.forEach(f => {
+      const input = document.getElementById(f.id);
+      const err = document.getElementById(f.errId);
+      if (!f.check(input.value)) {
+        input.classList.add('error');
+        err.classList.add('show');
+        valid = false;
+      } else {
+        input.classList.remove('error');
+        err.classList.remove('show');
+      }
+    });
+
+    return valid;
+  }
+
+  // Clear error on input
+  ['cust-name','cust-phone','cust-address','cust-city'].forEach(id => {
+    document.getElementById(id).addEventListener('input', function() {
+      this.classList.remove('error');
+      const errId = 'err-' + id.replace('cust-', '');
+      const err = document.getElementById(errId);
+      if (err) err.classList.remove('show');
+    });
+  });
+
+  // ===== PLACE ORDER =====
+  function placeOrder() {
+    if (cart.length === 0) {
+      alert('Your cart is empty! Please add items before placing an order.');
+      return;
+    }
+    if (!validate()) return;
+
+    const name = document.getElementById('cust-name').value.trim();
+    const phone = document.getElementById('cust-phone').value.trim();
+    const email = document.getElementById('cust-email').value.trim();
+    const address = document.getElementById('cust-address').value.trim();
+    const city = document.getElementById('cust-city').value.trim();
+    const postal = document.getElementById('cust-postal').value.trim();
+    const note = document.getElementById('cust-note').value.trim();
+
+    const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const total = subtotal + deliveryCharge;
+
+    const orderId = 'PC' + Date.now().toString().slice(-6);
+    document.getElementById('order-id-chip').textContent = `Order #${orderId}`;
+
+    const itemsText = cart.map(i => `${i.name} × ${i.qty}`).join(', ');
+
+    document.getElementById('success-details').innerHTML = `
+      <strong>👤 Name:</strong> ${name}<br>
+      <strong>📞 Phone:</strong> ${phone}<br>
+      ${email ? `<strong>📧 Email:</strong> ${email}<br>` : ''}
+      <strong>📍 Address:</strong> ${address}, ${city}${postal ? ' - ' + postal : ''}<br>
+      <strong>🛍️ Items:</strong> ${itemsText}<br>
+      <strong>🚚 Delivery:</strong> ${deliveryZone === 'inside' ? 'Inside Dhaka' : 'Outside Dhaka'} — ৳${deliveryCharge}<br>
+      <strong>💰 Total Paid:</strong> ৳${total.toLocaleString()}
+      ${note ? `<br><strong>📝 Note:</strong> ${note}` : ''}
+    `;
+
+    document.getElementById('success-overlay').classList.add('active');
+
+    // Update steps
+    document.querySelectorAll('.step')[0].className = 'step done';
+    document.querySelectorAll('.step-line')[0].className = 'step-line done';
+    document.querySelectorAll('.step')[1].className = 'step done';
+    document.querySelectorAll('.step-line')[1].className = 'step-line done';
+    document.querySelectorAll('.step')[2].className = 'step active';
+
+    // Clear cart
+    localStorage.removeItem('pawcart');
+    cart = [];
+  }
+
+  // Init
+  renderSummary();
+</script>
+</body>
+</html>

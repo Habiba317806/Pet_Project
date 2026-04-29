@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PawCare | Dogs</title>
+  <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="adopt.css">
+ 
+   <!--script src="pet-filter.js" defer></script-->
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="logo">PawCare <img src="paws.png" width="32"></div>
+  <nav class="nav-menu">   
+    <a href="index.html">Home</a>
+    <div class="dropdown">
+  <a href="adopt.html" class="dropbtn">Find a Pet ▾</a>
+  
+  <div class="dropdown-content">
+    <a href="dog-page.html">Dog</a>
+    <a href="cat-page.html">Cat</a>
+    <a href="bird-page.html">Bird</a>
+    <a href="fish-page.html">Fish</a>
+  </div>
+</div>
+    <a href="accessories.html">Pet Accessories</a>
+    <a href="medicare.html">Pet Medicare</a>
+    <a href="about.html">About</a>
+    <a href="contact (1).html">Contact</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero-home">
+  <div class="hero-content">
+    <h1>Find Your New Dog Friend</h1>
+    <p>Browse dogs from trusted shelters and rescues</p>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<div class="main-content" style="display:flex; gap:20px; padding:20px;">
+
+  <!-- PET FILTER SIDEBAR -->
+  <aside class="filter-sidebar" id="filter-sidebar">
+    <h3 id="filter-title">Filter Dogs</h3>
+    <form id="pet-filter-form">
+      <label for="breed" id="breed-label">🐶 Breed:</label>
+      <select id="breed" name="breed">
+  <option value="">Any</option>
+  <option value="labrador">Labrador</option>
+  <option value="beagle">Beagle</option>
+  <option value="german shepherd">German Shepherd</option>
+  <option value="bulldog">Bulldog</option>
+  <option value="poodle">Poodle</option>
+ <option value="pomeranian">Pomeranian</option>
+<option value="samoyed">Samoyed</option>
+</select>
+
+      <label for="age">🎂 Age:</label>
+      <select id="age" name="age">
+        <option value="">Any</option>
+        <option value="puppy/kitten">Young</option>
+        <option value="adult">Adult</option>
+        <option value="senior">Senior</option>
+      </select>
+
+      <label for="size">📏 Size:</label>
+      <select id="size" name="size">
+        <option value="">Any</option>
+        <option value="small">Small</option>
+        <option value="medium">Medium</option>
+        <option value="large">Large</option>
+      </select>
+
+      <label for="gender">⚥ Gender:</label>
+      <select id="gender" name="gender">
+        <option value="">Any</option>
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+      </select>
+
+      <label for="color">🎨 Color:</label>
+      <select id="color" name="color">
+        <option value="">Any</option>
+        <option value="black">Black</option>
+        <option value="white">White</option>
+        <option value="brown">Brown</option>
+        <option value="golden">Golden</option>
+      </select>
+
+      <label for="shelter">🏠 Shelter / Rescue:</label>
+      <select id="shelter" name="shelter">
+        <option value="">Any</option>
+        <option value="shelter1">Happy Paws Shelter</option>
+        <option value="rescue1">Safe Haven Rescue</option>
+      </select>
+
+      <button type="submit" class="search-btn">🔍 </button>
+    </form>
+  </aside>
+  <!-- PET CARDS SECTION -->
+  <!-- PET CARDS SECTION -->
+<section class="category-section dog-listing" id="dogList"> 
+
+  <div class="dog-card" data-breed="labrador" data-age="adult" data-size="large" data-gender="male" data-color="golden" data-shelter="shelter1">
+    <a href="dog1.html"><img src="dog1.jpg" alt="Rover"></a>
+    <h3>Rover</h3>
+  </div>
+
+  <div class="dog-card" data-breed="beagle" data-age="young" data-size="medium" data-gender="female" data-color="brown" data-shelter="rescue1">
+    <a href="dog2.html"><img src="dog2.jpg" alt="Toto"></a>
+    <h3>Toto</h3>
+  </div>
+
+  <div class="dog-card" data-breed="german shepherd" data-age="adult" data-size="large" data-gender="male" data-color="black" data-shelter="shelter1">
+    <a href="dog3.html"><img src="dog3.jpg" alt="Bucks"></a>
+    <h3>Bucks</h3>
+  </div>
+
+  <div class="dog-card" data-breed="bulldog" data-age="adult" data-size="medium" data-gender="female" data-color="white" data-shelter="rescue1">
+    <a href="dog4.html"><img src="dog4.jpg" alt="Lulu"></a>
+    <h3>Lulu</h3>
+  </div>
+
+  <div class="dog-card" data-breed="poodle" data-age="senior" data-size="small" data-gender="female" data-color="brown" data-shelter="shelter1">
+    <a href="dog5.html"><img src="dog5.jpg" alt="Poodle"></a>
+    <h3>Poodle</h3>
+  </div>
+
+  <div class="dog-card" data-breed="pomeranian" data-age="adult" data-size="small" data-gender="female" data-color="white" data-shelter="shelter1">
+    <a href="dog6.html"><img src="dog6a.jpg" alt="Maye"></a>
+    <h3>Maye</h3>
+  </div>
+
+  <div class="dog-card" data-breed="samoyed" data-age="young" data-size="large" data-gender="male" data-color="white" data-shelter="shelter1">
+    <a href="dog7.html"><img src="dog7.jpg" alt="Snow"></a>
+    <h3>Snow</h3>
+  </div>
+
+ <div class="dog-card" data-breed="poodle" data-age="senior" data-size="small" data-gender="female" data-color="black" data-shelter="shelter1">
+    <a href="dog8.html"><img src="dog8.jpg" alt="Spots"></a>
+    <h3>Spots</h3>
+  </div>
+</section>
+</div>
+
+<!-- FOOTER -->
+<!-- ADVANCED AI-STYLE FOOTER -->
+<footer class="main-footer">
+  <div class="footer-container">
+    <div class="footer-col">
+      <h2 class="logo">PawCare <img src="paws(1).png" alt="paws" width="32" height="32"></h2>
+      <p>Your trusted platform for pet adoption & care tips.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>QUICK LINKS</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="accessories.html">Pet Accessories</a></li>
+        <li><a href="medicare.html">Pet services</a></li>
+        <li><a href="contact (1).html">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>ABOUT PETS</h4>
+      <ul>
+        <li><a href="dog-page.html">Dog Adoption</a></li>
+        <li><a href="cat-page.html">Cat Adoption</a></li>
+        <li><a href="bird-page.html">Bird Adoption</a></li>
+        <li><a href="fish-page.html">Fish Adoption</a></li>
+      </ul>
+    </div>
+   <div class="footer-col">
+      <h4>FOR PET ADPTION</LInk></h4>
+      <ul>
+        <li><a href="adoptiochecklist.html?animal=dog"> Adoption Checklist</a></li>
+        <li><a href="caretips.html">Pet Care Tips</a></li>
+        <li><a href="adoptionfacts.html">Adoption Facts</a></li>
+        <li><a href="adoptpage.html">Adoption page</a></li>
+      </ul>
+    </div>
+     <div class="footer-col">
+      <h4>NEWSLETTER</h4>
+      <p>Subscribe to get the latest pet care tips & adoption news:</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>©2026 PawCare.com | All rights reserved</p>
+    <div class="socials">
+      <a href="https://facebook.com/PawCare" target="_blank">
+      <img src="facebook.png" alt="Facebook" width="16" height="16">
+    </a>
+    <a href="https://twitter.com/PawCare" target="_blank">
+      <img src="twitter.png" alt="Twitter" width="16" height="16">
+    </a>
+    <a href="https://instagram.com/PawCare" target="_blank">
+      <img src="instagram(1).png" alt="Instagram" width="16" height="16">
+    </a>
+    <a href="https://youtube.com/PawCare" target="_blank">
+      <img src="youtube.png" alt="YouTube" width="16" height="16">
+    </a>
+
+  </div>
+
+</footer>
+<script src="pet-filter.js"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Budgerigar | PawCare</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="dogcatpage.css">
+</head>
+<body>
+<header class="navbar">
+  <div class="logo">PawCare <img src="paws.png" width="32"></div>
+  <nav class="nav-menu">
+    <a href="index.html">Home</a>
+    <div class="dropdown">
+      <a href="#" class="dropbtn">Find a Pet ▾</a>
+      <div class="dropdown-content">
+        <a href="dog-page.html">Dog</a>
+        <a href="cat-page.html">Cat</a>
+        <a href="bird-page.html">Bird</a>
+        <a href="fish-page.html">Fish</a>
+      </div>
+    </div>
+    <a href="accessories.html">Pet Accessories</a>
+    <a href="medicare.html">Pet Medicare</a>
+    <a href="about.html">About</a>
+    <a href="contact (1).html">Contact</a>
+  </nav>
+</header>
+
+<div class="pet-wrap">
+<div class="pet-box">
+
+<!-- IMAGE SIDE -->
+<div class="image-card">
+  <div class="main-box">
+    <button class="nav prev" onclick="changeImg(-1)">❮</button>
+    <img src="budgerigarn.jpg" class="main" id="mainImg">
+    <button class="nav next" onclick="changeImg(1)">❯</button>
+  </div>
+  <div class="gallery">
+    <img src="budgerigarn.jpg" onclick="swap(this)">
+    <img src="budgerigarn1.jpg" onclick="swap(this)">
+    <img src="budgerigarn2.jpg" onclick="swap(this)">
+  </div>
+</div>
+
+<!-- INFO SIDE -->
+<div class="info-card">
+<h1>Sky</h1>
+<div class="location">📍 Happy Paws Shelter</div>
+<div class="meta">
+  <div class="tag">Budgerigar</div>
+  <div class="tag">Female</div>
+  <div class="tag">Young</div>
+  <div class="tag">Small</div>
+  <div class="tag">Blue</div>
+</div>
+<div class="block">
+<h3>About Me</h3>
+<p>Sky is a playful budgerigar who loves to chirp and interact. She enjoys mirrors and music, and will quickly learn to step up onto your finger.</p>
+</div>
+<div class="block">
+<h3>Health</h3>
+<p>Vaccinated ✔ <br> Dewormed ✔ <br> Vet checked ✔</p>
+</div>
+<a href="adoptpage.html?pet=Sky&animal=bird&breed=Budgerigar&img=budgerigarn.jpg" class="adopt">Adopt Sky ❤️</a>
+</div>
+</div>
+</div>
+
+<section class="more-dogs">
+<h2 class="section-title">Birds Available for Adoption Nearby</h2>
+<div class="dog-row">
+
+  <div class="pet-card">
+    <div class="img-wrap">
+      <a href="bird1.html"><img src="parrot.jpg"></a>
+      <span class="heart">♡</span>
+    </div>
+    <div class="pet-name">Rio</div>
+  </div>
+  <div class="pet-card">
+    <div class="img-wrap">
+      <a href="bird2.html"><img src="pigeonw.jpg"></a>
+      <span class="heart">♡</span>
+    </div>
+    <div class="pet-name">Luna</div>
+  </div>
+  <div class="pet-card">
+    <div class="img-wrap">
+      <a href="bird3.html"><img src="budgerigarn.jpg"></a>
+      <span class="heart">♡</span>
+    </div>
+    <div class="pet-name">Sky</div>
+  </div>
+  <div class="pet-card">
+    <div class="img-wrap">
+      <a href="bird5.html"><img src="budgerigarg.jpg"></a>
+      <span class="heart">♡</span>
+    </div>
+    <div class="pet-name">Bob</div>
+  </div>
+  <div class="more-card">
+    <div class="paw"><img src="paws(1).png" alt="paws" width="50" height="50"></div>
+    <p>More pets available</p>
+    <button onclick="openModal()">MEET THEM</button>
+  </div>
+</div>
+</section>
+
+<!-- MODAL -->
+<div id="petModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal()">&times;</span>
+    <h2>Choose Your Pet <img src="paws.png" alt="paws" width="32" height="32"></h2>
+    <div class="pet-options">
+      <div class="pet-option" onclick="selectPet('dog')"><img src="dog(4).png" class="category-img" alt="Dog"><p>Dog</p></div>
+      <div class="pet-option" onclick="selectPet('cat')"><img src="happy.png" class="category-img" alt="Cat"><p>Cat</p></div>
+      <div class="pet-option" onclick="selectPet('fish')"><img src="fish(1).png" class="category-img" alt="Fish"><p>Fish</p></div>
+      <div class="pet-option" onclick="selectPet('bird')"><img src="dove.png" class="category-img" alt="Bird"><p>Bird</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="main-footer">
+  <div class="footer-container">
+    <div class="footer-col">
+      <h2 class="logo">PawCare <img src="paws(1).png" alt="paws" width="32" height="32"></h2>
+      <p>Your trusted platform for pet adoption & care tips.</p>
+    </div>
+    <div class="footer-col">
+      <h4>QUICK LINKS</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="accessories.html">Pet Accessories</a></li>
+        <li><a href="medicare.html">Pet services</a></li>
+        <li><a href="contact (1).html">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>ABOUT PETS</h4>
+      <ul>
+        <li><a href="dog-page.html">Dog Adoption</a></li>
+        <li><a href="cat-page.html">Cat Adoption</a></li>
+        <li><a href="bird-page.html">Bird Adoption</a></li>
+        <li><a href="fish-page.html">Fish Adoption</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>FOR PET ADOPTION</h4>
+      <ul>
+        <li><a href="adoptiochecklist.html?animal=bird">Adoption Checklist</a></li>
+        <li><a href="caretips.html">Pet Care Tips</a></li>
+        <li><a href="adoptionfacts.html">Adoption Facts</a></li>
+        <li><a href="adoptpage.html">Adoption page</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>NEWSLETTER</h4>
+      <p>Subscribe to get the latest pet care tips & adoption news:</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>©2026 PawCare.com | All rights reserved</p>
+    <div class="socials">
+      <a href="https://facebook.com/PawCare" target="_blank"><img src="facebook.png" alt="Facebook" width="16" height="16"></a>
+      <a href="https://twitter.com/PawCare" target="_blank"><img src="twitter.png" alt="Twitter" width="16" height="16"></a>
+      <a href="https://instagram.com/PawCare" target="_blank"><img src="instagram(1).png" alt="Instagram" width="16" height="16"></a>
+      <a href="https://youtube.com/PawCare" target="_blank"><img src="youtube.png" alt="YouTube" width="16" height="16"></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+let images = ["budgerigarn.jpg", "budgerigarn1.jpg", "budgerigarn2.jpg"];
+let index = 0;
+
+function swap(el){
+  document.getElementById("mainImg").src = el.src;
+  index = images.indexOf(el.getAttribute("src"));
+}
+function changeImg(step){
+  index += step;
+  if(index < 0) index = images.length-1;
+  if(index >= images.length) index = 0;
+  document.getElementById("mainImg").src = images[index];
+}
+function openModal() { document.getElementById("petModal").style.display = "block"; }
+function closeModal() { document.getElementById("petModal").style.display = "none"; }
+function selectPet(type) {
+  if(type === 'dog') window.location.href = "dog-page.html";
+  if(type === 'cat') window.location.href = "cat-page.html";
+  if(type === 'fish') window.location.href = "fish-page.html";
+  if(type === 'bird') window.location.href = "bird-page.html";
+}
+window.onclick = function(e) {
+  let modal = document.getElementById("petModal");
+  if (e.target == modal) modal.style.display = "none";
+}
+</script>
+</body>
+</html>

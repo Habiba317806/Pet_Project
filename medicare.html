@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PawCare | Pet Medicare</title>
+  <link rel="stylesheet" href="medicare.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo">PawCare <img src="paws.png" width="32" alt="PawCare"></div>
+  <nav class="nav-menu">
+    <a href="index.html">Home</a>
+    <div class="dropdown">
+      <a href="#" class="dropbtn">Find a Pet</a>
+      <div class="dropdown-content">
+        <a href="dog-page.html">Dog</a>
+        <a href="cat-page.html">Cat</a>
+        <a href="bird-page.html">Bird</a>
+        <a href="fish-page.html">Fish</a>
+      </div>
+    </div>
+    <a href="accessories.html">Pet Accessories</a>
+    <a href="medicare.html">Pet Medicare</a>
+    <a href="about.html">About</a>
+    <a href="contact (1).html">Contact</a>
+  </nav>
+</header>
+
+<section class="hero-home">
+  <div class="hero-content">
+    <span class="hero-badge">Trusted PawCare Clinic</span>
+    <h1>Pet Healthcare</h1>
+    <p>Compassionate checkups, routine vaccinations, and urgent care support designed to keep your pets safe, calm, and healthy.</p>
+    <div class="hero-actions">
+      <a href="doctor.html" class="hero-link">Meet Our Doctors</a>
+      <button class="hero-secondary-btn" onclick="showEmergency()">Emergency Help</button>
+    </div>
+  </div>
+</section>
+
+<section class="category-section">
+  <div class="category-card service-card">
+    <img src="stethoscope.png" class="category-img" alt="Checkups">
+    <span class="service-tag">General Wellness</span>
+    <h3>Checkups</h3>
+    <p>Book a calm, complete health review with our experienced veterinary team.</p>
+    <ul class="service-points">
+      <li>Routine screenings</li>
+      <li>Doctor-led consultations</li>
+    </ul>
+    <div class="service-actions">
+      <button class="btn" onclick="showCheckup()" type="button">Explore Care</button>
+      <a href="doctor.html" class="service-link service-text-link">Meet Doctors</a>
+    </div>
+  </div>
+
+  <div class="category-card service-card">
+    <img src="vaccine.png" class="category-img" alt="Vaccinations">
+    <span class="service-tag">Preventive Care</span>
+    <h3>Vaccinations</h3>
+    <p>Protect your pets with essential vaccines and timely preventive care plans.</p>
+    <ul class="service-points">
+      <li>Dog and cat vaccine guidance</li>
+      <li>Simple appointment flow</li>
+    </ul>
+    <button class="btn" onclick="showVaccination()" type="button">Book Now</button>
+  </div>
+
+  <div class="category-card service-card emergency-highlight">
+    <img src="ambulance.png" class="category-img" alt="Emergency Care">
+    <span class="service-tag">Urgent Support</span>
+    <h3>Emergency Care</h3>
+    <p>Reach fast support for urgent symptoms, first-aid guidance, and emergency contact help.</p>
+    <ul class="service-points">
+      <li>24/7 emergency hotline</li>
+      <li>Critical symptom checklist</li>
+    </ul>
+    <button class="btn" onclick="showEmergency()" type="button">Contact Now</button>
+  </div>
+</section>
+
+<section id="checkupPage" style="display:none; padding:40px; text-align:center;">
+  <div class="section-shell">
+    <p class="section-kicker">Full Health Review</p>
+    <h1>Checkup Care</h1>
+    <p class="section-intro">Our routine checkups are designed to catch small issues early, give you practical care advice, and keep your pet comfortable at every stage of life.</p>
+
+    <div class="care-overview-grid">
+      <div class="care-overview-card">
+        <h3>What We Check</h3>
+        <ul>
+          <li>Weight, temperature, and hydration</li>
+          <li>Skin, coat, eyes, ears, and teeth</li>
+          <li>Heart, breathing, and movement</li>
+          <li>Behavior and appetite changes</li>
+        </ul>
+      </div>
+      <div class="care-overview-card">
+        <h3>Best For</h3>
+        <ul>
+          <li>Puppies and kittens starting routine care</li>
+          <li>Adult pets needing regular wellness reviews</li>
+          <li>Senior pets who need closer monitoring</li>
+          <li>Pets recovering after illness or stress</li>
+        </ul>
+      </div>
+      <div class="care-overview-card">
+        <h3>Before You Visit</h3>
+        <ul>
+          <li>Bring past prescriptions if available</li>
+          <li>Note recent symptoms or behavior changes</li>
+          <li>Carry food or vaccination history</li>
+          <li>Arrive a little early for a calm start</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="checkup-feature-row">
+      <div class="service-box">
+        <div class="img-box"><img src="doc1.jpg" alt="Routine pet checkup"></div>
+        <div class="text-box">
+          <span class="mini-badge">Routine Visit</span>
+          <h2>Wellness Appointments</h2>
+          <p>Ideal for regular health monitoring, preventive guidance, and building a care routine that matches your pet’s age and needs.</p>
+        </div>
+      </div>
+      <div class="service-box">
+        <div class="img-box"><img src="doc3.jpg" alt="Doctor consultation"></div>
+        <div class="text-box">
+          <span class="mini-badge">Doctor Advice</span>
+          <h2>Care Planning</h2>
+          <p>Discuss nutrition, exercise, dental care, vaccination timing, and signs to watch for at home after the visit.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="care-step-grid">
+      <div class="care-step-card">
+        <span class="step-number">01</span>
+        <h3>Quick Assessment</h3>
+        <p>We begin with a calm first look and basic health readings to understand your pet’s current condition.</p>
+      </div>
+      <div class="care-step-card">
+        <span class="step-number">02</span>
+        <h3>Doctor Consultation</h3>
+        <p>Your doctor reviews symptoms, lifestyle, and any concerns you want checked during the appointment.</p>
+      </div>
+      <div class="care-step-card">
+        <span class="step-number">03</span>
+        <h3>Follow-up Guidance</h3>
+        <p>You leave with practical next steps, medication advice if needed, and recommendations for future care.</p>
+      </div>
+    </div>
+
+    <div class="section-actions">
+      <a href="doctor.html" class="hero-link">Book With a Doctor</a>
+      <button class="btn secondary-solid-btn" onclick="goBackCheckup()" type="button">Back</button>
+    </div>
+
+    <div class="care-gallery-grid">
+      <div class="care-gallery-card">
+        <img src="doc2.jpg" alt="Veterinarian greeting a pet">
+        <div class="care-gallery-copy">
+          <h3>Calm First Visits</h3>
+          <p>We keep first-time visits gentle and low-stress so pets settle in more comfortably.</p>
+        </div>
+      </div>
+      <div class="care-gallery-card">
+        <img src="dog6a.jpg" alt="Healthy dog in routine care">
+        <div class="care-gallery-copy">
+          <h3>Ongoing Monitoring</h3>
+          <p>Routine checkups help us spot subtle changes before they turn into larger health issues.</p>
+        </div>
+      </div>
+      <div class="care-gallery-card">
+        <img src="cat1.jpg" alt="Cat during wellness planning">
+        <div class="care-gallery-copy">
+          <h3>Care You Can Follow</h3>
+          <p>Every appointment ends with simple home-care advice that is easy to follow day to day.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="vaccinationPage" style="display:none; padding:40px; text-align:center;">
+  <div class="section-shell">
+    <p class="section-kicker">Prevention First</p>
+    <h1>Vaccination</h1>
+    <p class="section-intro">Routine vaccinations for cats and dogs to help prevent common illnesses and support long-term health.</p>
+
+    <div class="services">
+      <div class="service-box">
+        <div class="img-box"><img src="dog4.jpg" alt="Dog vaccination"></div>
+        <div class="text-box">
+          <span class="mini-badge">Recommended</span>
+          <h2>Dog Vaccinations</h2>
+          <p>Protect dogs with routine vaccine schedules and preventive care guidance tailored to age and lifestyle.</p>
+        </div>
+      </div>
+      <div class="service-box">
+        <div class="img-box"><img src="cat2.jpeg" alt="Cat vaccination"></div>
+        <div class="text-box">
+          <span class="mini-badge">Popular</span>
+          <h2>Cat Vaccinations</h2>
+          <p>Keep cats safe and healthy with recommended vaccines, follow-up planning, and clear after-care advice.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="care-overview-grid">
+      <div class="care-overview-card">
+        <h3>Why Vaccinate?</h3>
+        <ul>
+          <li>Helps prevent serious infectious disease</li>
+          <li>Supports safer social contact and travel</li>
+          <li>Reduces long-term treatment risks</li>
+          <li>Builds a stronger preventive care routine</li>
+        </ul>
+      </div>
+      <div class="care-overview-card">
+        <h3>Common Schedule Tips</h3>
+        <ul>
+          <li>Young pets usually need starter doses</li>
+          <li>Booster timing depends on vaccine type</li>
+          <li>Indoor pets may still need key protection</li>
+          <li>Your doctor can personalize the plan</li>
+        </ul>
+      </div>
+      <div class="care-overview-card">
+        <h3>After-Care Advice</h3>
+        <ul>
+          <li>Let your pet rest after the visit</li>
+          <li>Offer water and a calm environment</li>
+          <li>Watch for mild soreness or tiredness</li>
+          <li>Call if symptoms seem severe or unusual</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="care-step-grid">
+      <div class="care-step-card">
+        <span class="step-number">01</span>
+        <h3>Review History</h3>
+        <p>We check age, lifestyle, and any previous vaccine records to recommend the right protection plan.</p>
+      </div>
+      <div class="care-step-card">
+        <span class="step-number">02</span>
+        <h3>Safe Administration</h3>
+        <p>Vaccines are given in a controlled setting with time for observation and immediate support if needed.</p>
+      </div>
+      <div class="care-step-card">
+        <span class="step-number">03</span>
+        <h3>Next Dose Reminder</h3>
+        <p>Before you leave, you get guidance on booster timing and how to monitor your pet at home.</p>
+      </div>
+    </div>
+
+    <div class="timeline-shell">
+      <div class="timeline-card">
+        <span class="timeline-label">Early Care</span>
+        <h3>Puppies & Kittens</h3>
+        <p>Starter vaccines usually begin early in life with carefully spaced follow-up doses for stronger protection.</p>
+      </div>
+      <div class="timeline-card">
+        <span class="timeline-label">Adult Routine</span>
+        <h3>Healthy Adults</h3>
+        <p>Adult pets often move into a booster routine based on lifestyle, environment, and previous records.</p>
+      </div>
+      <div class="timeline-card">
+        <span class="timeline-label">Ongoing Safety</span>
+        <h3>Booster Planning</h3>
+        <p>We help you remember what comes next so vaccine protection stays current without guesswork.</p>
+      </div>
+    </div>
+
+    <div class="care-gallery-grid vaccination-gallery">
+      <div class="care-gallery-card">
+        <img src="dog4.jpg" alt="Dog receiving preventive care">
+        <div class="care-gallery-copy">
+          <h3>Protect Active Dogs</h3>
+          <p>Great for dogs who travel, socialize, or spend regular time outdoors.</p>
+        </div>
+      </div>
+      <div class="care-gallery-card">
+        <img src="cat2.jpeg" alt="Cat receiving vaccine care">
+        <div class="care-gallery-copy">
+          <h3>Support Indoor Cats Too</h3>
+          <p>Even indoor pets can benefit from core vaccine protection and regular review.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-actions">
+      <button class="btn" onclick="openVaccinationModal()" type="button">Request Booking</button>
+      <button class="btn secondary-solid-btn" onclick="goBackVaccination()" type="button">Back</button>
+    </div>
+  </div>
+</section>
+
+<section id="mainPage" class="medicare-container">
+  <div class="section-shell compact-shell">
+    <p class="section-kicker">Fast Response</p>
+    <h2 class="support-title">Need immediate support?</h2>
+    <p class="section-intro">Use our emergency care flow for urgent pet issues, first-aid reminders, and quick access to help.</p>
+
+    <div class="card emergency">
+      <h3>Emergency Help</h3>
+      <p>24/7 urgent care support for serious situations.</p>
+      <button onclick="showEmergency()" type="button">Contact Now</button>
+    </div>
+  </div>
+</section>
+
+<section id="emergencyPage" class="emergency-container" style="display:none;">
+  <p class="section-kicker emergency-kicker">Emergency Response</p>
+  <h1 class="emergency-title">Pet Emergency Support</h1>
+
+  <div class="call-box">
+    <h2>Emergency Hotline</h2>
+    <p class="number">+880 1234-567890</p>
+    <a href="tel:+8801234567890">
+      <button class="call-btn" type="button">Call Now</button>
+    </a>
+  </div>
+
+  <div class="emergency-grid">
+    <div class="box">
+      <h3>Critical Symptoms</h3>
+      <ul>
+        <li>Breathing problem</li>
+        <li>Injury or bleeding</li>
+        <li>Poisoning</li>
+        <li>Unconscious behavior</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>First Aid Tips</h3>
+      <ul>
+        <li>Stop bleeding if possible</li>
+        <li>Keep the pet calm and warm</li>
+        <li>Do not force food or water</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>What To Bring</h3>
+      <ul>
+        <li>Any medicine or packaging involved</li>
+        <li>Recent prescription details</li>
+        <li>Vaccination or treatment notes</li>
+        <li>A towel or carrier for safe transport</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>When To Leave Immediately</h3>
+      <ul>
+        <li>Severe bleeding or collapse</li>
+        <li>Repeated vomiting with weakness</li>
+        <li>Suspected poisoning</li>
+        <li>Seizure, choking, or loss of balance</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="emergency-banner">
+    <div>
+      <h3>Need calm step-by-step help first?</h3>
+      <p>Use the PawCare chat box for quick guidance while you prepare to travel or call the hotline.</p>
+    </div>
+    <button class="btn" onclick="toggleChat()" type="button">Open Chat</button>
+  </div>
+
+  <div class="triage-grid">
+    <div class="triage-card">
+      <h3>Call First</h3>
+      <p>Call the hotline if your pet is struggling to breathe, collapsing, or showing sudden severe pain.</p>
+    </div>
+    <div class="triage-card">
+      <h3>Travel Safely</h3>
+      <p>Use a carrier, towel, or leash support when moving an injured or frightened pet.</p>
+    </div>
+    <div class="triage-card">
+      <h3>Bring Details</h3>
+      <p>Take photos of medicine labels, poison packaging, or recent symptoms when possible.</p>
+    </div>
+  </div>
+
+  <div class="emergency-feature-box">
+    <div class="img-box emergency-image-box">
+      <img src="doc4.jpg" alt="Veterinary emergency doctor">
+    </div>
+    <div class="text-box emergency-feature-copy">
+      <span class="mini-badge">Emergency Prep</span>
+      <h2>What Happens Next</h2>
+      <p>Once you arrive or call, the team focuses on stabilizing your pet, gathering the most urgent history, and helping you understand the next immediate steps without delay.</p>
+      <ul class="emergency-inline-list">
+        <li>Fast triage review</li>
+        <li>Priority-based doctor attention</li>
+        <li>Clear communication for owners</li>
+      </ul>
+    </div>
+  </div>
+
+  <button class="back-btn" onclick="goBack()" type="button">Back</button>
+</section>
+
+<div id="vaccinationModal" class="popup" style="display:none;">
+  <div class="popup-content">
+    <span class="close-btn" onclick="closeModal()">&times;</span>
+    <h2>Vaccination Booking</h2>
+    <form onsubmit="submitVaccination(event)">
+      <input type="text" placeholder="Your Name" required><br><br>
+      <input type="text" placeholder="Pet Type" required><br><br>
+      <input type="date" required><br><br>
+      <button class="btn" type="submit">Confirm</button>
+    </form>
+  </div>
+</div>
+
+<div class="chat-widget" id="chatWidget">
+  <div class="chat-header" onclick="toggleChat()">Chat with PawCare</div>
+  <div class="chat-body" id="chatBody" style="display:none;">
+    <div class="messages" id="chatMessages"></div>
+    <div class="chat-input-row">
+      <input type="text" id="chatInput" placeholder="Type a message..." onkeydown="if(event.key==='Enter'){sendMessage()}">
+      <button onclick="sendMessage()" type="button">Send</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const cards = document.querySelectorAll('.category-card');
+
+window.addEventListener('scroll', ()=>{
+  cards.forEach(card=>{
+    const top = card.getBoundingClientRect().top;
+    if(top < window.innerHeight - 80){
+      card.classList.add('show');
+    }
+  });
+});
+
+function showCheckup(){
+  document.querySelector('.category-section').style.display = 'none';
+  document.getElementById('checkupPage').style.display = 'block';
+}
+function goBackCheckup(){
+  document.getElementById('checkupPage').style.display = 'none';
+  document.querySelector('.category-section').style.display = 'flex';
+}
+
+function showVaccination(){
+  document.querySelector('.category-section').style.display = 'none';
+  document.getElementById('vaccinationPage').style.display = 'block';
+}
+function goBackVaccination(){
+  document.getElementById('vaccinationPage').style.display = 'none';
+  document.querySelector('.category-section').style.display = 'grid';
+}
+
+function showEmergency(){
+  document.querySelector('.category-section').style.display = 'none';
+  document.getElementById('emergencyPage').style.display = 'block';
+}
+function goBackEmergency(){
+  document.getElementById('emergencyPage').style.display = 'none';
+  document.querySelector('.category-section').style.display = 'grid';
+}
+
+function openVaccinationModal(){
+  document.getElementById("vaccinationModal").style.display = "flex";
+}
+function closeModal(){
+  document.getElementById("vaccinationModal").style.display = "none";
+}
+function submitVaccination(e){
+  e.preventDefault();
+  alert("Vaccination Booked Successfully!");
+  closeModal();
+}
+
+function toggleChat(){
+  const body=document.getElementById("chatBody");
+  if(body.style.display==="flex"){
+    body.style.display="none";
+  } else {
+    body.style.display="flex";
+    body.style.flexDirection="column";
+    const messages=document.getElementById("chatMessages");
+    if(messages.childElementCount===0){
+      const welcome=document.createElement("p");
+      welcome.textContent="PawCare: Hi! You can ask about checkups, vaccines, emergency help, doctors, symptoms, pricing, or what to bring.";
+      welcome.style.background="#efe4db";
+      messages.appendChild(welcome);
+    }
+  }
+}
+
+function buildChatReply(text){
+  const faqGroups = [
+    {
+      keywords: ["hello", "hi", "hey", "good morning", "good evening"],
+      reply: "PawCare: Hello! I can help with checkups, vaccinations, emergency care, doctors, pricing, and visit preparation."
+    },
+    {
+      keywords: ["checkup", "check up", "wellness", "exam", "appointment"],
+      reply: "PawCare: Our checkup care covers weight, hydration, skin, teeth, breathing, movement, and doctor consultation. Use the Checkups section to explore care details or go to the doctor page to book."
+    },
+    {
+      keywords: ["vaccine", "vaccination", "booster", "shot", "rabies"],
+      reply: "PawCare: We offer routine vaccination guidance for dogs and cats, including booster planning and after-care tips. You can open the Vaccination section and use Request Booking to get started."
+    },
+    {
+      keywords: ["emergency", "urgent", "accident", "bleeding", "collapse", "collapsed"],
+      reply: "PawCare: If your pet has severe bleeding, collapse, poisoning, trouble breathing, or sudden severe pain, use the Emergency Care section right away and call the hotline as soon as possible."
+    },
+    {
+      keywords: ["symptom", "breathing", "vomit", "vomiting", "poison", "poisoning", "weakness", "seizure"],
+      reply: "PawCare: For symptoms like breathing trouble, poisoning, seizures, repeated vomiting, or extreme weakness, treat it as urgent. Use Emergency Care and avoid forcing food or water while preparing to travel."
+    },
+    {
+      keywords: ["doctor", "vet", "specialist", "rahman", "ahmed", "lily", "tanjila"],
+      reply: "PawCare: Our doctor page lists available vets for vaccinations, general care, and wellness planning. You can use the Checkups flow and then select a doctor to book."
+    },
+    {
+      keywords: ["price", "cost", "fee", "charge", "payment"],
+      reply: "PawCare: Prices depend on the service, pet condition, and whether follow-up care is needed. For exact pricing, please contact PawCare directly before booking."
+    },
+    {
+      keywords: ["hours", "open", "timing", "available", "today"],
+      reply: "PawCare: This page does not list clinic hours yet. If you need urgent support, use the emergency hotline. For regular visits, contact PawCare before coming in."
+    },
+    {
+      keywords: ["what to bring", "bring", "prepare", "preparation", "visit prep"],
+      reply: "PawCare: For checkups or vaccines, it helps to bring prescription history, vaccine records, recent symptoms, and any notes about appetite or behavior changes."
+    },
+    {
+      keywords: ["after care", "aftercare", "after", "recovery", "rest"],
+      reply: "PawCare: After vaccinations or checkups, let your pet rest, offer water, and monitor for unusual tiredness, soreness, or severe symptoms. Contact the clinic if anything seems serious."
+    },
+    {
+      keywords: ["cat", "kitten"],
+      reply: "PawCare: We provide cat wellness checkups and vaccination guidance too. Indoor cats may still need core vaccine protection and regular health reviews."
+    },
+    {
+      keywords: ["dog", "puppy"],
+      reply: "PawCare: Dogs can use both checkup and vaccination services here. Active dogs especially benefit from preventive vaccines and regular wellness reviews."
+    }
+  ];
+
+  for (const group of faqGroups) {
+    if (group.keywords.some(keyword => text.includes(keyword))) {
+      return group.reply;
+    }
+  }
+
+  if (text.includes("book") || text.includes("booking")) {
+    return "PawCare: You can book a doctor from the doctor page, request a vaccination through the Vaccination section, or use Emergency Care immediately for urgent cases.";
+  }
+
+  if (text.includes("help")) {
+    return "PawCare: I can help with checkups, vaccination info, emergency guidance, doctors, preparation, after-care, symptoms, and pricing questions.";
+  }
+
+  return "PawCare: I did not fully understand that. Try asking about checkups, vaccines, emergency symptoms, doctors, booking, what to bring, or after-care.";
+}
+
+function sendMessage(){
+  const input=document.getElementById("chatInput");
+  const messages=document.getElementById("chatMessages");
+  const text=input.value.trim().toLowerCase();
+  if(text==="") return;
+  const p=document.createElement("p");
+  p.textContent="You: " + text;
+  messages.appendChild(p);
+  input.value="";
+  messages.scrollTop=messages.scrollHeight;
+
+  setTimeout(()=>{
+    const bot=document.createElement("p");
+    bot.textContent=buildChatReply(text);
+    bot.style.background="#efe4db";
+    messages.appendChild(bot);
+    messages.scrollTop=messages.scrollHeight;
+  },800);
+}
+</script>
+
+<script>
+function showEmergency(){
+  document.querySelector('.category-section').style.display = 'none';
+  document.getElementById("mainPage").style.display = "none";
+  document.getElementById("vaccinationPage").style.display = "none";
+  document.getElementById("emergencyPage").style.display = "block";
+}
+
+function goBack(){
+  document.querySelector('.category-section').style.display = 'grid';
+  document.getElementById("mainPage").style.display = "block";
+  document.getElementById("emergencyPage").style.display = "none";
+}
+</script>
+
+
+
+
+<!-- FOOTER -->
+<!-- ADVANCED AI-STYLE FOOTER -->
+<footer class="main-footer">
+  <div class="footer-container">
+    <div class="footer-col">
+      <h2 class="logo">PawCare <img src="paws(1).png" alt="paws" width="32" height="32"></h2>
+      <p>Your trusted platform for pet adoption & care tips.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>QUICK LINKS</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="accessories.html">Pet Accessories</a></li>
+        <li><a href="medicare.html">Pet services</a></li>
+        <li><a href="contact (1).html">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>ABOUT PETS</h4>
+      <ul>
+        <li><a href="dog-page.html">Dog Adoption</a></li>
+        <li><a href="cat-page.html">Cat Adoption</a></li>
+        <li><a href="bird-page.html">Bird Adoption</a></li>
+        <li><a href="fish-page.html">Fish Adoption</a></li>
+      </ul>
+    </div>
+   <div class="footer-col">
+      <h4>FOR PET ADPTION</LInk></h4>
+      <ul>
+        <li><a href="adoptiochecklist.html"> Adoption Checklist</a></li>
+        <li><a href="caretips.html">Pet Care Tips</a></li>
+        <li><a href="adoptionfacts.html">Adoption Facts</a></li>
+        <li><a href="adoptpage.html">Adoption page</a></li>
+      </ul>
+    </div>
+     <div class="footer-col">
+      <h4>NEWSLETTER</h4>
+      <p>Subscribe to get the latest pet care tips & adoption news:</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>©2026 PawCare.com | All rights reserved</p>
+    <div class="socials">
+      <a href="https://facebook.com/PawCare" target="_blank">
+      <img src="facebook.png" alt="Facebook" width="16" height="16">
+    </a>
+    <a href="https://twitter.com/PawCare" target="_blank">
+      <img src="twitter.png" alt="Twitter" width="16" height="16">
+    </a>
+    <a href="https://instagram.com/PawCare" target="_blank">
+      <img src="instagram(1).png" alt="Instagram" width="16" height="16">
+    </a>
+    <a href="https://youtube.com/PawCare" target="_blank">
+      <img src="youtube.png" alt="YouTube" width="16" height="16">
+    </a>
+
+  </div>
+
+</footer>
+</body>
+</html>

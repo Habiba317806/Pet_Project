@@ -1,0 +1,270 @@
+/* ======================
+   RESET
+====================== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI", sans-serif;
+}
+
+/* ======================
+   BODY
+====================== */
+body {
+  margin-top: 80px;   
+  background: #ddb3b33c;}
+
+/* ======================
+   HEADER / NAVBAR
+====================== */
+header{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  background:#ffffff;
+  z-index:1000;
+}
+
+/* Navbar */
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 40px;
+  color:#630303CF;
+  box-shadow:0 2px 10px rgba(0,0,0,0.08);
+  font-size:20px;
+}
+
+/* Menu Links */
+.nav-menu a{
+  position:relative;
+  text-decoration:none;
+  color:#630303CF;
+  padding:8px 12px;
+  transition:.3s;
+}
+
+.nav-menu a:hover{
+  background:#9A000069;
+  color:white;
+  border-radius:6px;
+}
+
+/* ======================
+   TOP MENU
+====================== */
+.menu{
+  background:brown;
+  color:white;
+  text-align:center;
+  padding:10px;
+}
+
+.menu a{
+  color:white;
+  text-decoration:none;
+  margin-left:15px;
+  font-weight:bold;
+}
+
+.menu a:hover{
+  color:orange;
+}
+
+/* ======================
+   PAGE TITLE
+====================== */
+.title{
+  text-align:center;
+  color:brown;
+  margin-top:20px;
+  font-size:38px;
+  font-weight:bold;
+}
+
+/* ======================
+   SLIDER WRAPPER
+====================== */
+.slider-wrapper{
+  width:92%;
+  margin:40px auto;
+  overflow:hidden;
+}
+
+/* Horizontal slider */
+.horizontal-slider{
+  display:flex;
+  gap:25px;
+  overflow-x:auto;
+  scroll-behavior:smooth;
+  padding:20px;
+}
+
+/* Hide scrollbar */
+.horizontal-slider::-webkit-scrollbar{
+  display:none;
+}
+
+/* ======================
+   PRODUCT CARD
+====================== */
+.food-card{
+  min-width:260px;
+  background:white;
+  border-radius:15px;
+  padding:15px;
+  text-align:center;
+  box-shadow:0 6px 18px rgba(0,0,0,0.15);
+  transition:.3s;
+}
+
+.food-card:hover{
+  transform:translateY(-8px);
+}
+
+/* ======================
+   IMAGE
+====================== */
+.image-box{
+  overflow:hidden;
+  border-radius:12px;
+}
+
+.image-box img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  transition:.5s;
+}
+
+.food-card:hover img{
+  transform:scale(1.15);
+}
+
+/* ======================
+   TEXT
+====================== */
+.food-card h3{
+  margin:10px 0 5px;
+  color:#222;
+}
+
+.price{
+  color:#e63946;
+  font-size:18px;
+  font-weight:bold;
+}
+
+/* ======================
+   BUTTON
+====================== */
+.food-card button{
+  margin-top:10px;
+  padding:10px 15px;
+  border:none;
+  border-radius:6px;
+  background:#0b3d2e;
+  color:white;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.food-card button:hover{
+  background:orange;
+}
+
+/* ======================
+   RESPONSIVE
+====================== */
+@media(max-width:768px){
+
+.navbar{
+  flex-direction:column;
+  text-align:center;
+}
+
+.nav-menu{
+  margin-top:10px;
+}
+
+.title{
+  font-size:28px;
+}
+
+.food-card{
+  min-width:220px;
+}
+}
+/* FOOTER */
+/* ================= FOOTER ================= */
+
+.main-footer{
+  background: linear-gradient(135deg,#7a1c1c,#c98b8b);
+  color:white;
+  padding-top:50px;
+  margin-top:60px;
+}
+
+.footer-container{
+  display:flex;
+  justify-content:space-around;
+  flex-wrap:wrap;
+  gap:40px;
+  padding:20px 50px;
+}
+
+.footer-col{
+  width:220px;
+}
+
+.footer-col h2.logo{
+  margin-bottom:20px;
+  font-size:26px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.footer-col h4{
+  margin-bottom:15px;
+  font-size:18px;
+}
+
+.footer-col ul{
+  list-style:none;
+  padding:0;
+}
+
+.footer-col ul li{
+  margin:8px 0;
+}
+
+.footer-col ul li a{
+  color:white;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+.footer-col ul li a:hover{
+  color:#ffd166;
+  padding-left:5px;
+}
+
+/* bottom area */
+.footer-bottom{
+  background:#6b2b2b;
+  text-align:center;
+  padding:18px;
+  margin-top:30px;
+}
+
+.socials{
+  margin-top:10px;
+}
+
+.socials a{
+  margin:0 8px;
+}

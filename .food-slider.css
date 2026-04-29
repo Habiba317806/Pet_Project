@@ -1,0 +1,100 @@
+.food-slider-section {
+  padding: 60px 5%;
+
+  text-align: center;
+}
+
+.section-title {
+  font-size: 30px;
+  margin-bottom: 40px;
+  color: #802d32;
+}
+
+.food-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.food-card:hover {
+  transform: translateY(-10px);
+}
+
+.food-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.price {
+  color: #945c66;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+/* Fix slide layout */
+.swiper-slide {
+  display: flex;
+  justify-content: center;
+}
+/* about */
+.about-section{
+  padding:80px 10%;
+}
+
+.about-container{
+  display:flex;
+  gap:50px;
+  align-items:center;
+}
+
+.about-image img{
+  width:500px;
+  border-radius:5px;
+}
+
+.about-content{
+  max-width:600px;
+}
+
+.about-title{
+  color:#763a0c;
+  font-weight:bold;
+  margin-bottom:10px;
+  border-left:4px solid #763a0c;
+  padding-left:10px;
+}
+
+.about-content h1{
+  font-size:42px;
+  margin-bottom:20px;
+  color:#222;
+}
+
+.about-text{
+  font-size:18px;
+  color:#555;
+  margin-bottom:30px;
+  line-height:1.6;
+}
+
+.mission-box{
+  background:#e9e9e9;
+  padding:25px;
+}
+
+.mission-header{
+  display:flex;
+  gap:40px;
+  margin-bottom:15px;
+  font-weight:bold;
+}
+
+.mission-header .active{
+  background:#763a0c;
+  color:white;
+  padding:10px 25px;
+}

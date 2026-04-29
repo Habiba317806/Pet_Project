@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PawCare | About</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="adoptpage.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="navbar">
+  <div class="logo">PawCare <img src="paws.png" width="32"></div>
+  <nav class="nav-menu">   
+    <a href="index.html">Home</a>
+    <div class="dropdown">
+  <a href="#" class="dropbtn">Find a Pet ▾</a>
+  
+  <div class="dropdown-content">
+    <a href="dog-page.html">Dog</a>
+    <a href="cat-page.html">Cat</a>
+    <a href="bird-page.html">Bird</a>
+    <a href="fish-page.html">Fish</a>
+  </div>
+</div>
+    <a href="accessories.html">Pet Accessories</a>
+    <a href="medicare.html">Pet Medicare</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+<!-- PAGE -->
+<div class="page">
+  <!-- PET BANNER (filled dynamically by JS) -->
+  <div id="petBanner" style="display:none; max-width:760px; margin:0 auto 0 auto; padding:0 24px;">
+    <div id="petBannerInner" style="
+      display:flex; align-items:center; gap:20px;
+      background:#fff8f0; border:2px solid #F5C842;
+      border-radius:16px; padding:18px 24px; margin-bottom:0;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+    ">
+      <img id="bannerImg" src="" alt="" style="width:90px;height:90px;object-fit:cover;border-radius:12px;border:2px solid #F5C842;">
+      <div>
+        <div style="font-size:0.8em;color:#999;text-transform:uppercase;letter-spacing:1px;">You are adopting</div>
+        <div id="bannerName" style="font-size:1.7em;font-weight:800;color:#6B3F2A;line-height:1.2;"></div>
+        <div id="bannerBreed" style="font-size:1em;color:#C68642;margin-top:2px;"></div>
+        <div id="bannerAnimal" style="display:inline-block;margin-top:6px;background:#F5C842;color:#fff;border-radius:20px;padding:2px 14px;font-size:0.85em;font-weight:600;"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>Adopt a <span>Pet</span> Today</h1>
+    <p>Fill out the form below and our team will match you with your perfect companion within 48 hours.</p>
+  </div>
+
+
+  <!-- MAIN FORM -->
+  <form class="form-card" id="adoptForm" novalidate>
+    <!-- Hidden pet info (filled by JS) -->
+    <input type="hidden" id="hiddenPetName" name="petName">
+    <input type="hidden" id="hiddenPetAnimal" name="petAnimal">
+    <input type="hidden" id="hiddenPetBreed" name="petBreed">
+
+
+    <!-- ── SECTION: PERSONAL INFO ── -->
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h3>Your Personal Information</h3>
+      <span class="section-icon">👤</span>
+    </div>
+    <div class="form-body">
+      <div class="row cols-2">
+        <div class="field">
+          <label>First Name <span class="req">*</span></label>
+          <input type="text" placeholder="e.g. Farhan" required>
+        </div>
+        <div class="field">
+          <label>Last Name <span class="req">*</span></label>
+          <input type="text" placeholder="e.g. Ahmed" required>
+        </div>
+      </div>
+      <div class="row cols-2">
+        <div class="field">
+          <label>Email Address <span class="req">*</span></label>
+          <input type="email" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label>Phone Number <span class="req">*</span></label>
+          <input type="tel" placeholder="+880 01X-XXXXXXX" required>
+        </div>
+      </div>
+      <div class="row cols-3">
+        <div class="field">
+          <label>Date of Birth <span class="req">*</span></label>
+          <input type="date" required>
+        </div>
+        <div class="field">
+          <label>National ID / Passport</label>
+          <input type="text" placeholder="ID number">
+        </div>
+        <div class="field">
+          <label>Occupation</label>
+          <input type="text" placeholder="e.g. Teacher">
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SECTION: ADDRESS ── -->
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h3>Home Address</h3>
+      <span class="section-icon">🏠</span>
+    </div>
+    <div class="form-body">
+      <div class="row cols-1">
+        <div class="field">
+          <label>Street Address <span class="req">*</span></label>
+          <input type="text" placeholder="House/Flat, Road, Area" required>
+        </div>
+      </div>
+      <div class="row cols-3">
+        <div class="field">
+          <label>City <span class="req">*</span></label>
+          <input type="text" placeholder="e.g. Dhaka" required>
+        </div>
+        <div class="field">
+          <label>Division</label>
+          <select>
+            <option value="">Select division</option>
+            <option>Dhaka</option><option>Chattogram</option>
+            <option>Rajshahi</option><option>Khulna</option>
+            <option>Barishal</option><option>Sylhet</option>
+            <option>Rangpur</option><option>Mymensingh</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Postal Code</label>
+          <input type="text" placeholder="e.g. 1212">
+        </div>
+      </div>
+      <div class="row cols-1">
+        <div class="field">
+          <label>Type of Home <span class="req">*</span></label>
+          <div class="radio-group">
+            <div class="radio-chip">
+              <input type="radio" name="homeType" id="apt" value="apartment">
+              <label for="apt">🏢 Apartment</label>
+            </div>
+            <div class="radio-chip">
+              <input type="radio" name="homeType" id="house" value="house">
+              <label for="house">🏠 House</label>
+            </div>
+            <div class="radio-chip">
+              <input type="radio" name="homeType" id="condo" value="condo">
+              <label for="condo">🏙️ Condo</label>
+            </div>
+            <div class="radio-chip">
+              <input type="radio" name="homeType" id="villa" value="villa">
+              <label for="villa">🏡 Villa</label>
+            </div>
+            <div class="radio-chip">
+              <input type="radio" name="homeType" id="other-home" value="other">
+              <label for="other-home">🏘️ Other</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  
+
+    <!-- ── SECTION: LIFESTYLE ── -->
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h3>Lifestyle &amp; Experience</h3>
+      <span class="section-icon">🌿</span>
+    </div>
+    <div class="form-body">
+      <div class="row cols-2">
+        <div class="field">
+          <label>Household Members</label>
+          <select>
+            <option>Living alone</option>
+            <option>Couple (no children)</option>
+            <option>Family with young children (under 10)</option>
+            <option>Family with older children (10+)</option>
+            <option>Shared house / flatmates</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Previous Pet Experience</label>
+          <select>
+            <option>First-time pet owner</option>
+            <option>Some experience (1–3 pets)</option>
+            <option>Experienced (3+ pets)</option>
+            <option>Professional caretaker</option>
+          </select>
+        </div>
+      </div>
+      <div class="row cols-2">
+        <div class="field">
+          <label>Average hours home per day</label>
+          <select>
+            <option>Less than 4 hours</option>
+            <option>4–8 hours</option>
+            <option>8–12 hours</option>
+            <option>Work from home (always)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Monthly pet care budget (BDT)</label>
+          <select>
+            <option>Under ৳ 1,000</option>
+            <option>৳ 1,000 – 3,000</option>
+            <option>৳ 3,000 – 7,000</option>
+            <option>৳ 7,000 – 15,000</option>
+            <option>৳ 15,000+</option>
+          </select>
+        </div>
+      </div>
+      <div class="row cols-1">
+        <div class="field">
+          <label>Why do you want to adopt? <span class="req">*</span></label>
+          <textarea placeholder="Tell us about why you want to adopt and what kind of home you can provide…" required></textarea>
+        </div>
+      </div>
+      <div class="row cols-1">
+        <div class="field">
+          <label>Any allergies in household?</label>
+          <div class="radio-group">
+            <div class="radio-chip"><input type="radio" name="allergy" id="al-n" value="no"><label for="al-n">No allergies</label></div>
+            <div class="radio-chip"><input type="radio" name="allergy" id="al-y" value="yes"><label for="al-y">Yes (noted)</label></div>
+            <div class="radio-chip"><input type="radio" name="allergy" id="al-u" value="unsure"><label for="al-u">Not sure</label></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SECTION: REFERENCE ── -->
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h3>Emergency Contact</h3>
+      <span class="section-icon">📞</span>
+    </div>
+    <div class="form-body">
+      <div class="row cols-3">
+        <div class="field">
+          <label>Full Name <span class="req">*</span></label>
+          <input type="text" placeholder="Contact name" required>
+        </div>
+        <div class="field">
+          <label>Relationship</label>
+          <select>
+            <option>Family member</option>
+            <option>Friend</option>
+            <option>Neighbour</option>
+            <option>Colleague</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Phone Number <span class="req">*</span></label>
+          <input type="tel" placeholder="+880 01X-XXXXXXX" required>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── AGREEMENTS ── -->
+    <div class="form-body" style="background:var(--cream); border-top:1px solid var(--sand);">
+      <div class="divider"></div>
+      <div class="field" style="gap:.8rem;">
+        <label style="margin-bottom:.3rem;">Please confirm the following <span class="req">*</span></label>
+        <label class="checkbox-wrap">
+          <input type="checkbox" required>
+          <span>I confirm that all information provided is accurate and truthful.</span>
+        </label>
+        <label class="checkbox-wrap">
+          <input type="checkbox" required>
+          <span>I agree to PawCare's <a href="#">Adoption Terms &amp; Conditions</a> and understand a home visit may be required.</span>
+        </label>
+        <label class="checkbox-wrap">
+          <input type="checkbox">
+          <span>I consent to receive adoption status updates and pet care tips via email or SMS.</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- SUBMIT -->
+    <div class="form-footer">
+      <button type="submit" class="submit-btn">
+        <span>Submit Adoption Application</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </button>
+      <p class="form-note">🔒 Your data is secure and only used for adoption processing. No spam, ever.</p>
+    </div>
+
+  </form>
+</div>
+
+<!-- SUCCESS OVERLAY -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-box">
+    <div class="success-icon">🎉</div>
+    <h2>Application Sent!</h2>
+    <p>Thank you for applying to adopt from PawCare. Our team will review your application and contact you within <strong>48 hours</strong>.</p>
+    <p style="margin-top:.8rem;">In the meantime, feel free to browse more pets on our website!</p>
+    <button class="back-btn" onclick="document.getElementById('successOverlay').classList.remove('show')">← Back to Form</button>
+  </div>
+</div>
+
+<script>
+  // ── PET PICKER LOGIC ────────────────────────────────────
+  const petInputs = document.querySelectorAll('input[name="petType"]');
+  const petIcons = { cat: '🐱', dog: '🐶', fish: '🐠', bird: '🦜' };
+
+  petInputs.forEach(input => {
+    input.addEventListener('change', () => {
+      // hide all
+      document.querySelectorAll('.pet-section').forEach(s => s.classList.remove('active'));
+      document.getElementById('noPetMsg').style.display = 'none';
+      // show selected
+      const sec = document.getElementById('sec-' + input.value);
+      if (sec) sec.classList.add('active');
+      document.getElementById('petSectionIcon').textContent = petIcons[input.value] || '🐾';
+      updateProgress();
+    });
+  });
+
+  // ── PROGRESS BAR ────────────────────────────────────────
+  const form = document.getElementById('adoptForm');
+  const fill = document.getElementById('progressFill'); // may be null
+
+  function updateProgress() {
+    if (!fill) return;
+    const inputs = form.querySelectorAll('input[required], select[required], textarea[required]');
+    let filled = 0;
+    inputs.forEach(el => {
+      if (el.type === 'checkbox' && el.checked) filled++;
+      else if (el.type !== 'checkbox' && el.value.trim()) filled++;
+    });
+    const urlParams = new URLSearchParams(window.location.search);
+    const petSelected = urlParams.get('pet') || document.querySelector('input[name="petType"]:checked');
+    const total = inputs.length + 1;
+    const pct = Math.round(((filled + (petSelected ? 1 : 0)) / total) * 100);
+    fill.style.width = Math.min(pct, 100) + '%';
+  }
+
+  form.addEventListener('input', updateProgress);
+  form.addEventListener('change', updateProgress);
+
+  // ── FORM SUBMIT ──────────────────────────────────────────
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const urlParams = new URLSearchParams(window.location.search);
+    const petFromUrl = urlParams.get('pet');
+    const petFromRadio = document.querySelector('input[name="petType"]:checked');
+    if (!petFromUrl && !petFromRadio) {
+      alert('Please select a pet type first! 🐾');
+      return;
+    }
+
+    // ── SAVE APPLICATION TO localStorage DATABASE ──
+    const inputs = form.querySelectorAll('input:not([type=radio]):not([type=checkbox]):not([type=hidden]), select, textarea');
+    const appData = {
+      id: Date.now(),
+      submittedAt: new Date().toLocaleString(),
+      pet: urlParams.get('pet') || (petFromRadio ? petFromRadio.value : 'Unknown'),
+      animal: urlParams.get('animal') || '',
+      breed: urlParams.get('breed') || '',
+      img: urlParams.get('img') || '',
+      status: 'Pending',
+    };
+    // Collect all fields
+    const fieldMap = [
+      'First Name','Last Name','Email Address','Phone Number',
+      'Date of Birth','National ID / Passport','Occupation',
+      'Street Address','City','Postal Code',
+      'Type of Home','Household Members','Previous Pet Experience',
+      'Average hours home per day','Monthly pet care budget (BDT)',
+      'Why do you want to adopt?','Any allergies in household?',
+      'Emergency Contact Name','Relationship','Emergency Contact Phone'
+    ];
+    let idx = 0;
+    form.querySelectorAll('input:not([type=radio]):not([type=checkbox]):not([type=hidden]), select, textarea').forEach(el => {
+      appData['field_' + (fieldMap[idx] || el.name || idx)] = el.value;
+      idx++;
+    });
+    // Radio buttons
+    const homeType = form.querySelector('input[name="homeType"]:checked');
+    if (homeType) appData['field_Type of Home'] = homeType.value;
+    const allergy = form.querySelector('input[name="allergy"]:checked');
+    if (allergy) appData['field_Any allergies in household?'] = allergy.value;
+
+    // Save to localStorage
+    const existing = JSON.parse(localStorage.getItem('pawcare_applications') || '[]');
+    existing.push(appData);
+    localStorage.setItem('pawcare_applications', JSON.stringify(existing));
+
+    document.getElementById('successOverlay').classList.add('show');
+    if (fill) fill.style.width = '100%';
+  });
+</script>
+
+<script>
+/* ===== LOAD PET INFO FROM URL ===== */
+(function() {
+  const params = new URLSearchParams(window.location.search);
+  const petName   = params.get("pet");
+  const animal    = params.get("animal");
+  const breed     = params.get("breed");
+  const img       = params.get("img");
+
+  if (!petName) return; // no pet selected, show normal form
+
+  const emojiMap = { dog: "🐶", cat: "🐱", bird: "🦜", fish: "🐟" };
+  const emoji = emojiMap[animal] || "🐾";
+
+  // Show pet banner
+  document.getElementById("petBanner").style.display = "block";
+  document.getElementById("bannerName").textContent  = petName;
+  document.getElementById("bannerBreed").textContent = breed || "";
+  document.getElementById("bannerAnimal").textContent = emoji + " " + (animal ? animal.charAt(0).toUpperCase() + animal.slice(1) : "Pet");
+  if (img) document.getElementById("bannerImg").src = img;
+
+  // Update hero heading
+  const h1 = document.querySelector(".hero h1");
+  if (h1) h1.innerHTML = "Adopt <span>" + petName + "</span> Today " + emoji;
+
+  // Fill hidden inputs
+  const nameInput = document.getElementById("hiddenPetName");
+  const animalInput = document.getElementById("hiddenPetAnimal");
+  const breedInput = document.getElementById("hiddenPetBreed");
+  if (nameInput) nameInput.value = petName;
+  if (animalInput) animalInput.value = animal;
+  if (breedInput) breedInput.value = breed;
+
+  // Update success message too
+  const successBox = document.querySelector(".success-box p");
+  if (successBox) {
+    successBox.innerHTML = "Thank you for applying to adopt <strong>" + petName + "</strong> from PawCare. Our team will review your application and contact you within <strong>48 hours</strong>.";
+  }
+})();
+</script>
+
+</body>
+</html>
